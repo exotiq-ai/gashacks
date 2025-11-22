@@ -141,7 +141,7 @@ export default function Pricing() {
         </div>
 
         {/* First Row: Main 3 tiers */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto mb-16">
           {transactionTiers.slice(0, 3).map((tier, index) => (
             <Card
               key={index}
@@ -292,34 +292,34 @@ export default function Pricing() {
         </div>
 
         {/* Portfolio Management - Featured Full Width Card */}
-        <div className="max-w-4xl mx-auto mb-20">
+        <div className="max-w-5xl mx-auto mb-20 mt-24">
           {transactionTiers.slice(3, 4).map((tier, index) => (
-            <Card
-              key={index}
-              hover
-              padding="lg"
-              className="border-4 border-polaris-gold bg-gradient-to-br from-amber-50 via-yellow-50 to-white relative shadow-luxury-xl"
-            >
-              <div className="absolute -top-6 left-1/2 transform -translate-x-1/2">
-                <span className="bg-gradient-to-r from-amber-600 to-yellow-600 text-white px-8 py-3 rounded-full text-base font-bold whitespace-nowrap shadow-luxury-lg uppercase tracking-wide">
+            <div key={index} className="relative">
+              <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 z-20">
+                <span className="bg-gradient-to-r from-amber-600 to-yellow-600 text-white px-8 py-3 rounded-full text-base font-bold whitespace-nowrap shadow-luxury-xl uppercase tracking-wide">
                   👑 FOR FAMILY OFFICES
                 </span>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-10 pt-6">
+              <Card
+                hover
+                padding="lg"
+                className="border-4 border-polaris-gold bg-gradient-to-br from-amber-50 via-yellow-50 to-white relative shadow-luxury-xl pt-12"
+              >
+                <div className="grid md:grid-cols-2 gap-12 px-4">
                 {/* Left Column */}
                 <div className="text-center md:text-left">
-                  <h3 className="text-4xl font-bold text-polaris-navy mb-3">{tier.name}</h3>
-                  <p className="text-base text-gray-600 mb-6 uppercase tracking-wide font-semibold">{tier.propertyRange}</p>
+                  <h3 className="text-4xl font-bold text-polaris-navy mb-4">{tier.name}</h3>
+                  <p className="text-base text-gray-600 mb-8 uppercase tracking-wide font-semibold">{tier.propertyRange}</p>
 
-                  <div className="bg-gradient-to-br from-polaris-sky to-blue-50 rounded-2xl p-8 mb-6">
-                    <div className="text-sm text-gray-500 mb-2 uppercase tracking-wide font-semibold">Annual Investment</div>
-                    <p className="text-5xl font-bold text-polaris-blue mb-3">{tier.price}</p>
+                  <div className="bg-gradient-to-br from-polaris-sky to-blue-50 rounded-2xl p-8 mb-8">
+                    <div className="text-sm text-gray-500 mb-3 uppercase tracking-wide font-semibold">Annual Investment</div>
+                    <p className="text-5xl font-bold text-polaris-blue mb-4">{tier.price}</p>
                     <p className="text-base text-gray-700 italic">{tier.description}</p>
                   </div>
 
                   {tier.annualRetainer && (
-                    <div className="bg-white border-2 border-polaris-gold/30 rounded-2xl p-6 space-y-4">
+                    <div className="bg-white border-2 border-polaris-gold/30 rounded-2xl p-8 space-y-5">
                       <div className="flex justify-between items-center">
                         <span className="text-gray-700 font-medium">Annual Retainer:</span>
                         <span className="font-bold text-polaris-navy text-lg">{tier.annualRetainer}</span>
@@ -328,7 +328,7 @@ export default function Pricing() {
                         <span className="text-gray-700 font-medium">Transaction Fees:</span>
                         <span className="font-bold text-polaris-navy text-lg">{tier.transactionFees}</span>
                       </div>
-                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-4 border-2 border-green-200 mt-4">
+                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-5 border-2 border-green-200 mt-2">
                         <div className="flex justify-between items-center">
                           <span className="font-bold text-green-800">💰 Annual Savings:</span>
                           <span className="font-bold text-green-600 text-xl">{tier.savingsAnnual}</span>
@@ -340,9 +340,9 @@ export default function Pricing() {
 
                 {/* Right Column */}
                 <div>
-                  <div className="bg-gray-50 rounded-xl p-6 border border-gray-200 mb-6">
-                    <p className="font-bold text-polaris-navy mb-4 text-base uppercase tracking-wide">Key Benefits</p>
-                    <ul className="space-y-3">
+                  <div className="bg-gray-50 rounded-xl p-8 border border-gray-200 mb-8">
+                    <p className="font-bold text-polaris-navy mb-5 text-base uppercase tracking-wide">Key Benefits</p>
+                    <ul className="space-y-4">
                       {tier.features.slice(0, 7).map((feature, idx) => (
                         <li key={idx} className="flex items-start text-sm leading-relaxed text-gray-700">
                           <span className="text-polaris-gold mr-3 flex-shrink-0 text-lg font-bold">★</span>
@@ -353,7 +353,7 @@ export default function Pricing() {
                   </div>
 
                   {tier.whyChoose && (
-                    <div className="bg-amber-50 border-l-4 border-polaris-gold rounded-r-xl p-5 mb-6">
+                    <div className="bg-amber-50 border-l-4 border-polaris-gold rounded-r-xl p-6 mb-8">
                       <div className="flex items-start">
                         <span className="text-2xl mr-3">💡</span>
                         <p className="text-sm text-gray-800 leading-relaxed italic">{tier.whyChoose}</p>
@@ -361,8 +361,8 @@ export default function Pricing() {
                     </div>
                   )}
 
-                  <div className="text-center bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl p-4 mb-6">
-                    <p className="text-xs text-gray-500 mb-1 uppercase tracking-wider font-semibold">Perfect For</p>
+                  <div className="text-center bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl p-5 mb-8">
+                    <p className="text-xs text-gray-500 mb-2 uppercase tracking-wider font-semibold">Perfect For</p>
                     <p className="text-base text-gray-900 font-bold">{tier.bestFor}</p>
                   </div>
 
@@ -377,7 +377,8 @@ export default function Pricing() {
                   </Button>
                 </div>
               </div>
-            </Card>
+              </Card>
+            </div>
           ))}
         </div>
 
