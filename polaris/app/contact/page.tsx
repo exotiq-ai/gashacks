@@ -229,10 +229,10 @@ export default function Contact() {
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-polaris-blue focus:border-transparent"
                     >
                       <option value="">Select tier (optional)</option>
-                      <option value="essential">Essential - $35K ($10M-$25M properties)</option>
-                      <option value="premier">Premier - $75K ($25M-$75M properties)</option>
-                      <option value="elite">Elite - $150K ($75M+ properties)</option>
-                      <option value="portfolio">Portfolio Management - Starting at $200K/year</option>
+                      <option value="self-service">Self-Service - $50K + buyer agent paid separately</option>
+                      <option value="assisted">Assisted Service - $150K + 2% buyer co-op (MOST POPULAR)</option>
+                      <option value="full-service">Full-Service Hybrid - $250K (Polaris pays buyer agent)</option>
+                      <option value="portfolio">Portfolio Management - $200K-$500K/year (4+ properties)</option>
                       <option value="not-sure">Not sure yet</option>
                     </select>
                     <p className="text-sm text-gray-500 mt-1">

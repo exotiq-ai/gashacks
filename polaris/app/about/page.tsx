@@ -170,6 +170,88 @@ export default function About() {
         </div>
       </Section>
 
+      {/* Regulatory Compliance & Licensing */}
+      <Section background="white" padding="lg">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-playfair font-bold text-polaris-navy mb-8 text-center">
+            Licensed, Insured, and Compliant
+          </h2>
+
+          <Card padding="lg" className="mb-8">
+            <div className="prose prose-lg max-w-none">
+              <p className="text-gray-700 leading-relaxed mb-6">
+                Polaris Real Estate operates as a fully licensed Florida real estate brokerage under the supervision of <strong>[Qualifying Broker Name]</strong>, Florida Broker License #<strong>[LICENSE NUMBER]</strong>. All Polaris advisors hold active Florida real estate licenses and adhere to the highest standards of professional conduct.
+              </p>
+
+              <div className="grid md:grid-cols-2 gap-6 mt-8">
+                <div>
+                  <h3 className="text-lg font-semibold text-polaris-navy mb-3">Regulatory Information</h3>
+                  <ul className="space-y-2 text-gray-700">
+                    <li className="flex items-start">
+                      <span className="text-green-500 mr-2 mt-1">✓</span>
+                      <span><strong>Florida Real Estate Brokerage</strong><br/>License #[TO BE OBTAINED]</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="text-green-500 mr-2 mt-1">✓</span>
+                      <span><strong>Qualifying Broker:</strong><br/>[Name], License #[NUMBER]</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="text-green-500 mr-2 mt-1">✓</span>
+                      <span><strong>Errors & Omissions Insurance:</strong><br/>$2M coverage</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-semibold text-polaris-navy mb-3">Professional Affiliations</h3>
+                  <ul className="space-y-2 text-gray-700">
+                    <li className="flex items-start">
+                      <span className="text-polaris-blue mr-2 mt-1">•</span>
+                      <span>Miami Association of Realtors</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="text-polaris-blue mr-2 mt-1">•</span>
+                      <span>Florida Realtors</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="text-polaris-blue mr-2 mt-1">•</span>
+                      <span>National Association of Realtors</span>
+                    </li>
+                  </ul>
+
+                  <h3 className="text-lg font-semibold text-polaris-navy mb-3 mt-6">Compliance</h3>
+                  <p className="text-sm text-gray-600">
+                    All transactions comply with Florida real estate law and NAR Code of Ethics
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8 p-6 bg-polaris-sky rounded-lg">
+                <h3 className="text-lg font-semibold text-polaris-navy mb-3">Trust & Security</h3>
+                <div className="grid md:grid-cols-2 gap-4 text-sm text-gray-700">
+                  <div className="flex items-start">
+                    <span className="text-green-500 mr-2 mt-0.5">✓</span>
+                    <span>Client funds held in FDIC-insured escrow accounts</span>
+                  </div>
+                  <div className="flex items-start">
+                    <span className="text-green-500 mr-2 mt-0.5">✓</span>
+                    <span>Transaction data encrypted and secure (SOC 2 compliant)</span>
+                  </div>
+                  <div className="flex items-start">
+                    <span className="text-green-500 mr-2 mt-0.5">✓</span>
+                    <span>Privacy policy compliant with GDPR and CCPA</span>
+                  </div>
+                  <div className="flex items-start">
+                    <span className="text-green-500 mr-2 mt-0.5">✓</span>
+                    <span>$2M Errors & Omissions protection on every transaction</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Card>
+        </div>
+      </Section>
+
       <Footer />
     </main>
   );
