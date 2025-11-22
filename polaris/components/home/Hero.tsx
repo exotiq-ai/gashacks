@@ -28,19 +28,26 @@ const Hero: React.FC = () => {
 
         {/* Main Headline */}
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-playfair font-bold text-white mb-6 leading-tight tracking-tight">
-          Find Your True North in
+          Save $1.45M on Your Next
           <br />
-          Luxury Real Estate
+          Luxury Home Sale
         </h1>
 
         {/* Subtitle */}
         <p className="text-xl md:text-2xl text-white/90 mb-4 max-w-3xl mx-auto">
-          AI-Powered Platform for Ultra-High-Net-Worth Transactions
+          Human expertise amplified by AI. Licensed Florida brokerage serving ultra-high-net-worth clients with $10M+ properties.
         </p>
+
+        {/* Trust Badge */}
+        <div className="flex justify-center mb-6">
+          <span className="px-4 py-2 bg-white/10 backdrop-blur-md rounded-full text-sm text-white/90 border border-white/20">
+            Licensed Florida Real Estate Brokerage
+          </span>
+        </div>
 
         {/* Value Proposition */}
         <p className="text-lg md:text-xl text-polaris-gold font-medium mb-10">
-          Save an average of $1.8M per transaction
+          60-85% savings compared to traditional compensation
         </p>
 
         {/* CTAs */}

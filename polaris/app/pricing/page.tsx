@@ -6,141 +6,110 @@ import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 
 export const metadata = {
-  title: 'Pricing | Polaris Real Estate',
-  description: 'Transparent tiered pricing for luxury real estate. Transaction fees from $35K-$150K (save 94-99% vs. traditional). Portfolio Management from $200K/year.',
+  title: 'Smart Pricing for Luxury Real Estate | Polaris',
+  description: 'Save $1.45M-$1.75M compared to traditional 6% compensation. Transparent tiered pricing: $50K/$150K/$250K with competitive buyer agent cooperation. Licensed Florida brokerage.',
 };
 
 export default function Pricing() {
   const transactionTiers = [
     {
-      name: 'Essential',
-      price: '$35,000',
-      propertyRange: '$10M - $25M',
-      savings: '$515K - $1.34M',
-      savingsPercent: '94-97%',
-      traditional: '$550K - $1.38M',
-      description: 'Core white-glove service for luxury properties',
-      color: 'border-polaris-blue',
+      name: 'Self-Service',
+      price: '$50,000',
+      propertyRange: 'Any Value',
+      polarisFee: '$50K',
+      buyerAgentComp: 'Seller pays separately (typically 2% = $800K on $40M)',
+      totalCost: '$850K',
+      savingsVsTraditional: '$1.55M (65%)',
+      traditional: '$2.4M',
+      description: 'Sophisticated sellers comfortable managing their own transaction',
+      color: 'border-gray-400',
       features: [
-        'Dedicated UHNW advisor',
-        'AI-powered valuation & pricing strategy',
-        'Professional photography (up to 50 photos)',
-        'MLS listing + syndication',
-        'Listing website & marketing materials',
-        'Qualified buyer coordination',
-        'Document automation & transaction management',
-        'Standard closing support',
-        '30-day post-close support',
+        'MLS listing with professional photography',
+        'AI-assisted property valuation',
+        'Digital marketing package (website, social media, email)',
+        'Access to Polaris platform and tools',
+        'Transaction coordination support',
       ],
-      bestFor: '$10M-$25M properties, domestic buyers, standard timeline',
+      notIncluded: [
+        'Dedicated luxury advisor',
+        'Premium marketing (print, events, international exposure)',
+        'Staging consultation',
+        'Negotiation support',
+      ],
+      bestFor: 'Experienced sellers comfortable with DIY approach',
+      ctaText: 'Learn More',
     },
     {
-      name: 'Premier',
-      price: '$75,000',
-      propertyRange: '$25M - $75M',
-      savings: '$1.30M - $4.05M',
-      savingsPercent: '95-98%',
-      traditional: '$1.38M - $4.13M',
-      description: 'Enhanced services for sophisticated properties',
-      color: 'border-blue-600',
-      popular: true,
-      features: [
-        'Everything in Essential, PLUS:',
-        'Premium photography (unlimited, drone, twilight)',
-        'Cinematic video tour (2-3 min professional production)',
-        'Virtual staging (if needed)',
-        'Targeted marketing campaign (paid ads, luxury PR)',
-        'International buyer coordination',
-        'Private events (broker previews, VIP showings)',
-        '24/7 concierge support',
-        'Complex entity structuring (trusts, LLCs, 1031)',
-        'Attorney coordination',
-        '90-day post-close support',
-      ],
-      bestFor: '$25M-$75M properties, international buyers, complex transactions',
-    },
-    {
-      name: 'Elite',
+      name: 'Assisted Service',
       price: '$150,000',
-      propertyRange: '$75M+',
-      savings: '$3.98M+',
-      savingsPercent: '97-99%',
-      traditional: '$4.13M+',
-      description: 'Ultimate white-glove experience for iconic estates',
-      color: 'border-gray-900',
-      features: [
-        'Everything in Premier, PLUS:',
-        'Exclusive media representation (WSJ, Bloomberg, Robb Report)',
-        'Custom marketing microsite',
-        'Architectural video (5-10 min cinematic masterpiece)',
-        '3D virtual tour (Matterport)',
-        'Global luxury networks (Christie\'s, Sotheby\'s)',
-        'White-glove showings (private jet coordination)',
-        'Maximum privacy protocols (NDAs, off-market options)',
-        'Family office coordination',
-        'Post-sale concierge (moving, property management)',
-        'Lifetime portfolio advisor',
-        'Dedicated specialist team',
-      ],
-      bestFor: '$75M+ properties, maximum discretion, global buyers, iconic properties',
-    },
-  ];
-
-  const portfolioTiers = [
-    {
-      name: 'Essential',
-      price: '$200,000',
-      monthly: '$16,667',
-      properties: '4-6 properties',
+      propertyRange: '$10M+',
+      polarisFee: '$150K',
+      buyerAgentComp: 'Polaris facilitates 2% co-op ($800K on $40M)',
+      totalCost: '$950K',
+      savingsVsTraditional: '$1.45M (60%)',
+      traditional: '$2.4M',
+      description: 'Expert guidance with smart pricing',
       color: 'border-polaris-blue',
-      features: [
-        'AI-powered portfolio dashboard',
-        'Real-time valuations',
-        'Dedicated portfolio advisor',
-        'Quarterly strategic reviews',
-        'Proactive optimization',
-        '10-14% transaction discount',
-        'White-glove concierge',
-        '24-hour response time',
-      ],
-      roi: 'Typical ROI: $1.5M+ in Year 1',
-    },
-    {
-      name: 'Premier',
-      price: '$350,000',
-      monthly: '$29,167',
-      properties: '7-10 properties',
-      color: 'border-blue-600',
       popular: true,
       features: [
-        'Everything in Essential, PLUS:',
-        'Enhanced platform (predictive analytics, benchmarking)',
-        'Monthly check-ins',
-        'Dedicated analyst support',
-        'Semi-annual in-person meetings',
-        'Advanced services (estate planning, trust structuring)',
-        '20-27% transaction discount',
-        'Same-day response guarantee',
+        'Everything in Self-Service PLUS:',
+        'Dedicated licensed luxury advisor',
+        'Professional photography, videography, and staging consultation',
+        '$25K marketing budget (digital, print, luxury publications)',
+        'AI-powered buyer matching and qualification',
+        'Full-service transaction support and negotiation',
+        'Market positioning strategy',
+        'Pricing optimization',
       ],
-      roi: 'Typical ROI: $2.5M+ in Year 1',
+      whyPopular: '60-70% of Polaris clients choose Assisted Service because it combines expert human guidance with AI-powered efficiency at a fraction of traditional costs.',
+      bestFor: 'Most UHNW sellers seeking expert guidance with smart pricing',
+      ctaText: 'Schedule Consultation',
     },
     {
-      name: 'Elite',
-      price: '$500,000',
-      monthly: '$41,667',
-      properties: '11+ properties',
+      name: 'Full-Service Hybrid',
+      price: '$250,000',
+      propertyRange: '$10M+',
+      polarisFee: '$250K',
+      buyerAgentComp: 'Polaris pays 1% ($400K on $40M)',
+      totalCost: '$650K',
+      savingsVsTraditional: '$1.75M (73%)',
+      traditional: '$2.4M',
+      description: 'White-glove service with smarter pricing',
       color: 'border-gray-900',
       features: [
-        'Everything in Premier, PLUS:',
-        'Dedicated team (advisor + associate + analyst + concierge)',
-        'Weekly touchpoints + 24/7 direct access',
-        'Quarterly in-person meetings',
-        'Institutional-grade services',
-        '$100K flat per transaction (any value)',
-        'White-glove everything included',
-        'Immediate response',
+        'Everything in Assisted Service PLUS:',
+        '$50K+ premium marketing budget',
+        'International buyer exposure (Asia, Europe, Latin America)',
+        'Luxury publication features (Robb Report, duPont Registry)',
+        'Exclusive events and private showings',
+        'White-glove concierge services',
+        'Polaris handles all buyer agent compensation (seller pays nothing additional)',
       ],
-      roi: 'Service pays for itself with 2-3 transactions/year',
+      whyChoose: 'Maximum savings with zero hassle. Polaris manages every aspect of the transaction including buyer agent compensation.',
+      bestFor: 'Sellers who want white-glove service with maximum convenience',
+      ctaText: 'Schedule Consultation',
+    },
+    {
+      name: 'Portfolio Management',
+      price: '$200K-$500K/year',
+      propertyRange: '4+ Properties',
+      annualRetainer: '$200K-$500K based on portfolio size',
+      transactionFees: 'Included in retainer',
+      savingsAnnual: '$2M+ annually for owners with 5+ luxury properties',
+      description: 'For family offices and multi-property UHNW owners',
+      color: 'border-polaris-gold',
+      features: [
+        'Multi-property portfolio oversight across markets',
+        'Dedicated relationship manager',
+        'Market intelligence and analytics',
+        'Acquisition and disposition strategy',
+        'Priority access to off-market deals',
+        '1031 exchange and entity structuring support',
+        'Quarterly portfolio reviews',
+      ],
+      whyChoose: 'For clients managing multiple luxury properties, the annual retainer model provides unlimited transaction support, strategic guidance, and significant savings compared to paying traditional compensation on each transaction.',
+      bestFor: 'Family offices managing multiple luxury properties',
+      ctaText: 'Request Proposal',
     },
   ];
 
@@ -152,10 +121,10 @@ export default function Pricing() {
       <Section background="navy" padding="xl">
         <div className="text-center max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold mb-6">
-            Intelligent Pricing. Massive Savings.
+            Smart Pricing for Luxury Real Estate
           </h1>
           <p className="text-xl text-gray-300">
-            Tiered fees based on property value. 94-99% savings vs. traditional commissions.
+            Save $1.45M-$1.75M compared to traditional 6% compensation while ensuring your property receives full market exposure.
           </p>
         </div>
       </Section>
@@ -167,217 +136,235 @@ export default function Pricing() {
             Transaction Pricing
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Three service tiers matched to your property value and complexity
+            Four service tiers designed to maximize your savings while ensuring buyer agents are properly compensated
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto mb-16">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto mb-16">
           {transactionTiers.map((tier, index) => (
-            <Card key={index} hover padding="lg" className={`border-2 ${tier.color} ${tier.popular ? 'ring-2 ring-polaris-blue' : ''} relative`}>
+            <Card key={index} hover padding="lg" className={`border-2 ${tier.color} ${tier.popular ? 'ring-2 ring-polaris-blue scale-105' : ''} relative flex flex-col`}>
               {tier.popular && (
                 <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <span className="bg-polaris-blue text-white px-4 py-1 rounded-full text-sm font-semibold">
-                    Most Popular
+                  <span className="bg-polaris-blue text-white px-4 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
+                    MOST POPULAR
                   </span>
                 </div>
               )}
 
               {/* Tier Name */}
-              <h3 className="text-2xl font-bold text-polaris-navy mb-2 text-center">
+              <h3 className="text-xl font-bold text-polaris-navy mb-2 text-center">
                 {tier.name}
               </h3>
 
               {/* Property Range */}
-              <p className="text-gray-600 text-center mb-4">{tier.propertyRange}</p>
+              <p className="text-sm text-gray-600 text-center mb-4">
+                {tier.name === 'Portfolio Management' ? tier.propertyRange : `Best For: ${tier.propertyRange}`}
+              </p>
 
               {/* Price */}
               <div className="text-center mb-4">
-                <p className="text-5xl font-bold text-polaris-blue mb-2">{tier.price}</p>
-                <p className="text-sm text-gray-500">{tier.description}</p>
+                <p className="text-3xl md:text-4xl font-bold text-polaris-blue mb-2">{tier.price}</p>
+                <p className="text-xs text-gray-500">{tier.description}</p>
               </div>
 
-              {/* Savings */}
-              <div className="bg-green-50 rounded-lg p-4 mb-6 text-center">
-                <p className="text-sm text-gray-600">Your Savings</p>
-                <p className="text-2xl font-bold text-green-600">{tier.savings}</p>
-                <p className="text-xs text-gray-500">vs. traditional {tier.traditional}</p>
-                <p className="text-sm font-semibold text-green-700 mt-1">{tier.savingsPercent} savings</p>
-              </div>
+              {/* Pricing Breakdown for Transaction Tiers */}
+              {tier.polarisFee && (
+                <div className="bg-polaris-sky rounded-lg p-4 mb-4">
+                  <div className="space-y-2 text-xs">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Polaris Fee:</span>
+                      <span className="font-semibold text-polaris-navy">{tier.polarisFee}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Buyer Agent:</span>
+                      <span className="font-semibold text-polaris-navy">{tier.buyerAgentComp.split('(')[0]}</span>
+                    </div>
+                    <div className="flex justify-between pt-2 border-t border-gray-300">
+                      <span className="font-semibold text-gray-900">Total Cost:</span>
+                      <span className="font-bold text-polaris-blue">{tier.totalCost}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">vs. Traditional:</span>
+                      <span className="text-sm text-gray-500 line-through">{tier.traditional}</span>
+                    </div>
+                    <div className="flex justify-between pt-1">
+                      <span className="font-semibold text-green-700">You Save:</span>
+                      <span className="font-bold text-green-600">{tier.savingsVsTraditional}</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Portfolio Management Breakdown */}
+              {tier.annualRetainer && (
+                <div className="bg-polaris-sky rounded-lg p-4 mb-4">
+                  <div className="space-y-2 text-xs">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Annual Retainer:</span>
+                      <span className="font-semibold text-polaris-navy">{tier.annualRetainer}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Transaction Fees:</span>
+                      <span className="font-semibold text-polaris-navy">{tier.transactionFees}</span>
+                    </div>
+                    <div className="flex justify-between pt-2 border-t border-gray-300">
+                      <span className="font-semibold text-green-700">Annual Savings:</span>
+                      <span className="font-bold text-green-600">{tier.savingsAnnual}</span>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Features */}
-              <div className="mb-6">
-                <p className="font-semibold text-polaris-navy mb-3">What's Included:</p>
+              <div className="mb-4 flex-1">
+                <p className="font-semibold text-polaris-navy mb-3 text-sm">What's Included:</p>
                 <ul className="space-y-2">
                   {tier.features.map((feature, idx) => (
-                    <li key={idx} className={`flex items-start text-sm ${feature.includes('PLUS') || feature.includes('Everything') ? 'font-semibold text-polaris-blue mt-3' : 'text-gray-600'}`}>
+                    <li key={idx} className={`flex items-start text-xs ${feature.includes('PLUS') || feature.includes('Everything') ? 'font-semibold text-polaris-blue mt-2' : 'text-gray-600'}`}>
                       {!feature.includes('PLUS') && !feature.includes('Everything') && (
-                        <span className="text-green-500 mr-2 flex-shrink-0">✓</span>
+                        <span className="text-green-500 mr-2 flex-shrink-0 text-sm">✓</span>
                       )}
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
+
+                {/* Not Included (for Self-Service) */}
+                {tier.notIncluded && (
+                  <div className="mt-4 pt-4 border-t border-gray-200">
+                    <p className="font-semibold text-red-600 mb-2 text-sm">Not Included:</p>
+                    <ul className="space-y-1">
+                      {tier.notIncluded.map((feature, idx) => (
+                        <li key={idx} className="flex items-start text-xs text-gray-500">
+                          <span className="text-red-500 mr-2 flex-shrink-0">✗</span>
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* Why Popular/Why Choose */}
+                {(tier.whyPopular || tier.whyChoose) && (
+                  <div className="mt-4 pt-4 border-t border-gray-200">
+                    <p className="text-xs text-gray-700 italic">
+                      {tier.whyPopular || tier.whyChoose}
+                    </p>
+                  </div>
+                )}
               </div>
 
               {/* Best For */}
-              <div className="mt-6 pt-4 border-t">
-                <p className="text-xs text-gray-500 mb-2">Best for:</p>
-                <p className="text-sm text-gray-700">{tier.bestFor}</p>
+              <div className="mt-4 pt-4 border-t border-gray-200">
+                <p className="text-xs text-gray-500 mb-1">Best for:</p>
+                <p className="text-xs text-gray-700 font-medium">{tier.bestFor}</p>
               </div>
 
               {/* CTA */}
               <Button
-                href="https://calendly.com/hello-exotiq/30min?back=1&month=2025-10"
-                variant="primary"
-                size="md"
+                href={tier.ctaText === 'Learn More' ? '/contact' : 'https://calendly.com/hello-exotiq/30min?back=1&month=2025-10'}
+                variant={tier.popular ? 'primary' : 'outline'}
+                size="sm"
                 fullWidth
-                className="mt-6"
+                className="mt-4"
               >
-                Schedule Consultation
+                {tier.ctaText}
               </Button>
             </Card>
           ))}
         </div>
 
-        {/* Example Savings */}
-        <div className="max-w-4xl mx-auto">
-          <h3 className="text-2xl font-bold text-polaris-navy mb-6 text-center">Example Savings</h3>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-gray-50 p-6 rounded-xl">
-              <p className="font-semibold text-polaris-navy mb-3">$20M Miami Estate</p>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Traditional (5.5%):</span>
-                  <span className="font-semibold text-red-600">$1.1M</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Polaris Essential:</span>
-                  <span className="font-semibold text-polaris-blue">$35K</span>
-                </div>
-                <div className="flex justify-between pt-2 border-t">
-                  <span className="font-semibold">You Save:</span>
-                  <span className="font-bold text-green-600">$1.06M (97%)</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-gray-50 p-6 rounded-xl ring-2 ring-polaris-blue">
-              <p className="font-semibold text-polaris-navy mb-3">$50M Aspen Compound</p>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Traditional (5.5%):</span>
-                  <span className="font-semibold text-red-600">$2.75M</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Polaris Premier:</span>
-                  <span className="font-semibold text-polaris-blue">$75K</span>
-                </div>
-                <div className="flex justify-between pt-2 border-t">
-                  <span className="font-semibold">You Save:</span>
-                  <span className="font-bold text-green-600">$2.67M (97%)</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-gray-50 p-6 rounded-xl">
-              <p className="font-semibold text-polaris-navy mb-3">$100M Hamptons Estate</p>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Traditional (5.5%):</span>
-                  <span className="font-semibold text-red-600">$5.5M</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Polaris Elite:</span>
-                  <span className="font-semibold text-polaris-blue">$150K</span>
-                </div>
-                <div className="flex justify-between pt-2 border-t">
-                  <span className="font-semibold">You Save:</span>
-                  <span className="font-bold text-green-600">$5.35M (97%)</span>
-                </div>
-              </div>
-            </div>
+        {/* Example Comparison on $40M Property */}
+        <div className="max-w-5xl mx-auto mb-16">
+          <h3 className="text-2xl font-bold text-polaris-navy mb-6 text-center">Example: $40M Miami Waterfront Estate</h3>
+          <div className="overflow-x-auto">
+            <table className="w-full bg-white shadow-lg rounded-lg overflow-hidden">
+              <thead className="bg-polaris-navy text-white">
+                <tr>
+                  <th className="px-6 py-4 text-left font-semibold">Model</th>
+                  <th className="px-6 py-4 text-right font-semibold">Listing Side</th>
+                  <th className="px-6 py-4 text-right font-semibold">Buyer Side</th>
+                  <th className="px-6 py-4 text-right font-semibold">Total</th>
+                  <th className="px-6 py-4 text-right font-semibold">Seller Savings</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200">
+                <tr className="hover:bg-gray-50">
+                  <td className="px-6 py-4 font-medium">Traditional</td>
+                  <td className="px-6 py-4 text-right text-red-600">$1.2M (3%)</td>
+                  <td className="px-6 py-4 text-right text-red-600">$1.2M (3%)</td>
+                  <td className="px-6 py-4 text-right font-bold text-red-600">$2.4M</td>
+                  <td className="px-6 py-4 text-right">-</td>
+                </tr>
+                <tr className="hover:bg-gray-50 bg-yellow-50">
+                  <td className="px-6 py-4 font-medium">Low-Commission Competitors</td>
+                  <td className="px-6 py-4 text-right">$50K</td>
+                  <td className="px-6 py-4 text-right">$50K</td>
+                  <td className="px-6 py-4 text-right font-bold">$100K</td>
+                  <td className="px-6 py-4 text-right text-sm">
+                    $2.3M*<br/>
+                    <span className="text-xs text-red-600">*Properties often don't sell</span>
+                  </td>
+                </tr>
+                <tr className="hover:bg-gray-50 bg-green-50 ring-2 ring-green-500">
+                  <td className="px-6 py-4 font-medium">Polaris (Assisted Service)</td>
+                  <td className="px-6 py-4 text-right text-polaris-blue font-semibold">$150K</td>
+                  <td className="px-6 py-4 text-right text-polaris-blue font-semibold">$800K (2%)</td>
+                  <td className="px-6 py-4 text-right font-bold text-polaris-blue">$950K</td>
+                  <td className="px-6 py-4 text-right font-bold text-green-600">$1.45M (60%)</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
+          <p className="text-sm text-gray-600 mt-4 text-center italic">
+            * Low-compensation properties often don't sell because buyer's agents refuse to show them.
+          </p>
         </div>
       </Section>
 
-      {/* Portfolio Management */}
+      {/* Why Buyer's Agents Love Polaris */}
       <Section background="sky" padding="lg">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-playfair font-bold text-polaris-navy mb-4">
-            Portfolio Management
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-playfair font-bold text-polaris-navy mb-6 text-center">
+            Why Buyer's Agents Show Polaris Properties
           </h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Your Personal Real Estate CFO - For UHNW clients with multiple luxury properties (4+)
+          <p className="text-lg text-gray-700 mb-8 text-center">
+            Unlike low-compensation competitors whose listings get avoided, Polaris properties receive full market exposure because buyer's agents earn competitive 2% compensation. On a $40M property, that's $800K—the same as they'd earn with traditional brokerages.
           </p>
-        </div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto mb-12">
-          {portfolioTiers.map((tier, index) => (
-            <Card key={index} hover padding="lg" className={`border-2 ${tier.color} ${tier.popular ? 'ring-2 ring-polaris-blue' : ''} relative`}>
-              {tier.popular && (
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <span className="bg-polaris-blue text-white px-4 py-1 rounded-full text-sm font-semibold">
-                    Most Popular
-                  </span>
+          <Card padding="lg" className="bg-white">
+            <div className="grid md:grid-cols-2 gap-8">
+              <div>
+                <h3 className="text-xl font-semibold text-polaris-navy mb-4">The Polaris Insight:</h3>
+                <p className="text-gray-700 mb-4">
+                  Polaris competes on the <strong>listing side</strong> (where we deliver superior value through AI-powered efficiency) while cooperating on the <strong>buyer side</strong> (ensuring properties get shown and sold).
+                </p>
+                <p className="text-gray-700">
+                  This is our key competitive advantage: compete where we have advantage, cooperate where necessary.
+                </p>
+              </div>
+              <div className="bg-polaris-sky p-6 rounded-lg">
+                <h4 className="font-semibold text-polaris-navy mb-4">Buyer Agent Earnings on $40M Property:</h4>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-700">Traditional Brokerage:</span>
+                    <span className="font-bold text-lg">$1.2M (3%)</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-700">Polaris (Assisted):</span>
+                    <span className="font-bold text-lg text-polaris-blue">$800K (2%)</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-700">Low-Cost Competitor:</span>
+                    <span className="font-bold text-lg text-red-600">$50K</span>
+                  </div>
                 </div>
-              )}
-
-              <h3 className="text-2xl font-bold text-polaris-navy mb-2 text-center">
-                Portfolio {tier.name}
-              </h3>
-
-              <p className="text-gray-600 text-center mb-4">{tier.properties}</p>
-
-              <div className="text-center mb-4">
-                <p className="text-4xl font-bold text-polaris-blue mb-1">{tier.price}</p>
-                <p className="text-sm text-gray-500">{tier.monthly}/month</p>
+                <p className="text-xs text-gray-600 mt-4 italic">
+                  Polaris pays competitive compensation. Your property gets shown.
+                </p>
               </div>
-
-              <div className="bg-green-50 rounded-lg p-3 mb-6 text-center">
-                <p className="text-sm font-semibold text-green-700">{tier.roi}</p>
-              </div>
-
-              <div className="mb-6">
-                <ul className="space-y-2">
-                  {tier.features.map((feature, idx) => (
-                    <li key={idx} className={`flex items-start text-sm ${feature.includes('PLUS') || feature.includes('Everything') ? 'font-semibold text-polaris-blue mt-3' : 'text-gray-600'}`}>
-                      {!feature.includes('PLUS') && !feature.includes('Everything') && (
-                        <span className="text-green-500 mr-2 flex-shrink-0">✓</span>
-                      )}
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <Button
-                href="https://calendly.com/hello-exotiq/30min?back=1&month=2025-10"
-                variant="primary"
-                size="md"
-                fullWidth
-                className="mt-6"
-              >
-                Schedule Portfolio Consultation
-              </Button>
-            </Card>
-          ))}
-        </div>
-
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="grid md:grid-cols-3 gap-6 mb-8">
-            <div>
-              <p className="text-3xl font-bold text-polaris-blue">$1.5M+</p>
-              <p className="text-sm text-gray-600">Typical Year 1 ROI</p>
             </div>
-            <div>
-              <p className="text-3xl font-bold text-polaris-blue">90%+</p>
-              <p className="text-sm text-gray-600">Client Retention Rate</p>
-            </div>
-            <div>
-              <p className="text-3xl font-bold text-polaris-blue">$127M</p>
-              <p className="text-sm text-gray-600">Avg Portfolio Value</p>
-            </div>
-          </div>
+          </Card>
         </div>
       </Section>
 
@@ -392,6 +379,22 @@ export default function Pricing() {
             <details className="group bg-white rounded-lg shadow-md overflow-hidden">
               <summary className="flex justify-between items-center cursor-pointer p-6 hover:bg-gray-50">
                 <h3 className="text-lg font-semibold text-polaris-navy">
+                  How do you ensure buyer's agents will show Polaris listings?
+                </h3>
+                <svg className="w-6 h-6 text-polaris-blue transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <div className="px-6 pb-6">
+                <p className="text-gray-600 leading-relaxed">
+                  Buyer's agents earn competitive 2% compensation ($800K on a $40M property), the same as they'd earn with traditional brokerages. This ensures Polaris properties receive full market exposure. Unlike low-compensation competitors whose listings get avoided, Polaris properties are actively shown because agents are properly compensated. Polaris competes on the listing side (where we deliver superior value) while cooperating on the buyer side (ensuring properties get shown and sold).
+                </p>
+              </div>
+            </details>
+
+            <details className="group bg-white rounded-lg shadow-md overflow-hidden">
+              <summary className="flex justify-between items-center cursor-pointer p-6 hover:bg-gray-50">
+                <h3 className="text-lg font-semibold text-polaris-navy">
                   How do I know which tier is right for me?
                 </h3>
                 <svg className="w-6 h-6 text-polaris-blue transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -399,8 +402,8 @@ export default function Pricing() {
                 </svg>
               </summary>
               <div className="px-6 pb-6">
-                <p className="text-gray-600">
-                  Tiers are primarily based on property value, but we also consider complexity, buyer profile, and timeline. During your complimentary consultation, we'll recommend the right tier and explain exactly what's included. Most clients find the tier system intuitive once they see the service breakdown.
+                <p className="text-gray-600 leading-relaxed">
+                  Tiers are based on your service needs and how much buyer agent compensation you want Polaris to handle. During your complimentary consultation, we'll recommend the right tier based on your property, timeline, and goals. Most clients (60-70%) choose Assisted Service for the optimal balance of expert guidance and cost savings.
                 </p>
               </div>
             </details>
@@ -415,8 +418,8 @@ export default function Pricing() {
                 </svg>
               </summary>
               <div className="px-6 pb-6">
-                <p className="text-gray-600">
-                  Different properties require different levels of service. A $15M property with domestic buyers needs different marketing than a $100M estate targeting global buyers. Our tiered approach ensures you get exactly the service you need—no more, no less—while still saving 94-99% vs. traditional commissions.
+                <p className="text-gray-600 leading-relaxed">
+                  Different sellers have different needs. Some want full white-glove service, others prefer DIY with platform access. Our tiered approach lets you choose exactly the service level you need while still saving 60-85% vs. traditional compensation. Every tier ensures buyer agents are properly compensated so your property gets shown.
                 </p>
               </div>
             </details>
@@ -424,31 +427,15 @@ export default function Pricing() {
             <details className="group bg-white rounded-lg shadow-md overflow-hidden">
               <summary className="flex justify-between items-center cursor-pointer p-6 hover:bg-gray-50">
                 <h3 className="text-lg font-semibold text-polaris-navy">
-                  Can I combine Portfolio Management with transaction services?
+                  What's the difference between Polaris and low-cost competitors?
                 </h3>
                 <svg className="w-6 h-6 text-polaris-blue transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </summary>
               <div className="px-6 pb-6">
-                <p className="text-gray-600">
-                  Absolutely! Portfolio Management clients receive significant discounts on transactions: 10-14% (Essential), 20-27% (Premier), or $100K flat per transaction (Elite). For many clients, 2-3 transactions per year means the Portfolio Management service pays for itself through transaction savings alone.
-                </p>
-              </div>
-            </details>
-
-            <details className="group bg-white rounded-lg shadow-md overflow-hidden">
-              <summary className="flex justify-between items-center cursor-pointer p-6 hover:bg-gray-50">
-                <h3 className="text-lg font-semibold text-polaris-navy">
-                  What if I only need help with one property right now?
-                </h3>
-                <svg className="w-6 h-6 text-polaris-blue transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </summary>
-              <div className="px-6 pb-6">
-                <p className="text-gray-600">
-                  Perfect! Our transaction tiers (Essential, Premier, Elite) are designed for individual property sales. Portfolio Management is only for clients with 4+ properties who want ongoing advisory services. You can start with a transaction and add Portfolio Management later if needed.
+                <p className="text-gray-600 leading-relaxed">
+                  Low-cost competitors offer minimal fees ($50K total) but their properties often don't sell because buyer's agents refuse to show them—why would an agent show a property where they earn $50K when they can show a traditional listing and earn $1.2M? Polaris offers smart pricing (not the absolute lowest) while ensuring competitive buyer agent compensation. Result: your property actually sells, and you still save $1.45M.
                 </p>
               </div>
             </details>
@@ -460,17 +447,17 @@ export default function Pricing() {
       <Section background="navy" padding="lg">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-playfair font-bold mb-4">
-            Ready to Save Millions?
+            Schedule Your Private Consultation
           </h2>
           <p className="text-xl text-gray-300 mb-8">
-            Schedule a complimentary consultation to discuss your property and determine the right service tier.
+            Polaris serves a select number of ultra-high-net-worth clients with $10M+ properties in Miami, Palm Beach, and Naples. Schedule a confidential consultation to discuss your real estate goals and learn how Polaris can save you $1M+ on your next transaction.
           </p>
           <Button
             href="https://calendly.com/hello-exotiq/30min?back=1&month=2025-10"
             variant="outline"
             size="lg"
           >
-            Schedule Your Consultation
+            Schedule Consultation
           </Button>
           <p className="text-sm text-gray-400 mt-6">
             No obligation. Just intelligent conversation about your real estate goals.
