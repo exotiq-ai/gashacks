@@ -140,56 +140,78 @@ export default function Pricing() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto mb-20">
-          {transactionTiers.map((tier, index) => (
-            <Card key={index} hover padding="lg" className={`border-2 ${tier.color} ${tier.popular ? 'ring-2 ring-polaris-blue scale-105' : ''} relative flex flex-col`}>
+        {/* First Row: Main 3 tiers */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto mb-12">
+          {transactionTiers.slice(0, 3).map((tier, index) => (
+            <Card
+              key={index}
+              hover
+              padding="lg"
+              className={`
+                border-2 ${tier.color}
+                ${tier.popular ? 'ring-4 ring-polaris-blue/50 scale-105 bg-gradient-to-b from-blue-50 to-white' : 'bg-white'}
+                relative flex flex-col shadow-luxury-lg
+              `}
+            >
               {tier.popular && (
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <span className="bg-polaris-blue text-white px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap shadow-blue">
-                    MOST POPULAR
+                <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 z-10">
+                  <span className="bg-gradient-to-r from-polaris-blue to-blue-600 text-white px-6 py-2.5 rounded-full text-sm font-bold whitespace-nowrap shadow-luxury-lg uppercase tracking-wide">
+                    ⭐ MOST POPULAR
                   </span>
                 </div>
               )}
 
               {/* Tier Name */}
-              <h3 className="text-2xl font-bold text-polaris-navy mb-3 text-center">
+              <h3 className="text-3xl font-bold text-polaris-navy mb-2 text-center pt-2">
                 {tier.name}
               </h3>
 
               {/* Property Range */}
-              <p className="text-base text-gray-600 text-center mb-6">
-                {tier.name === 'Portfolio Management' ? tier.propertyRange : `Best For: ${tier.propertyRange}`}
+              <p className="text-sm text-gray-500 text-center mb-6 uppercase tracking-wide">
+                {tier.name === 'Portfolio Management' ? tier.propertyRange : `${tier.propertyRange}`}
               </p>
 
               {/* Price */}
-              <div className="text-center mb-6">
-                <p className="text-4xl md:text-5xl font-bold text-polaris-blue mb-3">{tier.price}</p>
-                <p className="text-sm text-gray-600">{tier.description}</p>
+              <div className="text-center mb-8 py-6 bg-gradient-to-br from-polaris-sky to-blue-50 rounded-2xl">
+                <div className="text-sm text-gray-500 mb-2 uppercase tracking-wide font-semibold">Starting at</div>
+                <p className="text-5xl font-bold text-polaris-blue mb-2">{tier.price}</p>
+                <p className="text-sm text-gray-600 italic px-4">{tier.description}</p>
               </div>
 
               {/* Pricing Breakdown for Transaction Tiers */}
               {tier.polarisFee && (
-                <div className="bg-polaris-sky rounded-xl p-6 mb-6">
-                  <div className="space-y-3 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-gray-700">Polaris Fee:</span>
-                      <span className="font-semibold text-polaris-navy">{tier.polarisFee}</span>
+                <div className="mb-8">
+                  <div className="bg-white border-2 border-polaris-blue/20 rounded-2xl p-6 space-y-4">
+                    <div className="text-center pb-3 border-b-2 border-gray-200">
+                      <div className="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">On $40M Property</div>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-700">Buyer Agent:</span>
-                      <span className="font-semibold text-polaris-navy">{tier.buyerAgentComp.split('(')[0]}</span>
+
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-700 font-medium">Polaris Fee:</span>
+                      <span className="font-bold text-polaris-navy text-lg">{tier.polarisFee}</span>
                     </div>
-                    <div className="flex justify-between pt-3 border-t border-gray-300">
-                      <span className="font-semibold text-gray-900">Total Cost:</span>
-                      <span className="font-bold text-polaris-blue">{tier.totalCost}</span>
+
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-700 font-medium">Buyer Agent:</span>
+                      <span className="font-bold text-polaris-navy text-lg">{tier.buyerAgentComp.split('(')[0]}</span>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-700">vs. Traditional:</span>
-                      <span className="text-sm text-gray-500 line-through">{tier.traditional}</span>
+
+                    <div className="bg-gradient-to-r from-polaris-blue/10 to-blue-100/50 rounded-xl p-4 mt-4">
+                      <div className="flex justify-between items-center mb-3">
+                        <span className="font-bold text-gray-900">Total Cost:</span>
+                        <span className="font-bold text-polaris-blue text-2xl">{tier.totalCost}</span>
+                      </div>
+                      <div className="flex justify-between items-center text-sm">
+                        <span className="text-gray-600">vs. Traditional:</span>
+                        <span className="text-gray-500 line-through">{tier.traditional}</span>
+                      </div>
                     </div>
-                    <div className="flex justify-between pt-2">
-                      <span className="font-semibold text-green-700">You Save:</span>
-                      <span className="font-bold text-green-600">{tier.savingsVsTraditional}</span>
+
+                    <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-4 border-2 border-green-200">
+                      <div className="flex justify-between items-center">
+                        <span className="font-bold text-green-800">💰 You Save:</span>
+                        <span className="font-bold text-green-600 text-2xl">{tier.savingsVsTraditional}</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -215,61 +237,146 @@ export default function Pricing() {
                 </div>
               )}
 
-              {/* Features */}
-              <div className="mb-6 flex-1">
-                <p className="font-semibold text-polaris-navy mb-4 text-base">What's Included:</p>
-                <ul className="space-y-2.5">
-                  {tier.features.map((feature, idx) => (
-                    <li key={idx} className={`flex items-start text-sm leading-relaxed ${feature.includes('PLUS') || feature.includes('Everything') ? 'font-semibold text-polaris-blue mt-3' : 'text-gray-700'}`}>
-                      {!feature.includes('PLUS') && !feature.includes('Everything') && (
-                        <span className="text-green-500 mr-2 flex-shrink-0 text-base">✓</span>
-                      )}
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
+              {/* Features - Top 5 Only */}
+              <div className="mb-8 flex-1">
+                <div className="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                  <p className="font-bold text-polaris-navy mb-4 text-base uppercase tracking-wide">Key Features</p>
+                  <ul className="space-y-3">
+                    {tier.features.slice(0, 5).map((feature, idx) => (
+                      <li key={idx} className={`flex items-start text-sm leading-relaxed ${feature.includes('PLUS') || feature.includes('Everything') ? 'font-bold text-polaris-blue pb-2 border-b border-gray-300' : 'text-gray-700'}`}>
+                        {!feature.includes('PLUS') && !feature.includes('Everything') && (
+                          <span className="text-green-500 mr-3 flex-shrink-0 text-lg font-bold">✓</span>
+                        )}
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {tier.features.length > 5 && (
+                    <p className="text-xs text-gray-500 mt-3 text-center">+ {tier.features.length - 5} more features</p>
+                  )}
+                </div>
 
-                {/* Not Included (for Self-Service) */}
-                {tier.notIncluded && (
-                  <div className="mt-6 pt-6 border-t border-gray-200">
-                    <p className="font-semibold text-red-600 mb-3 text-base">Not Included:</p>
-                    <ul className="space-y-2">
-                      {tier.notIncluded.map((feature, idx) => (
-                        <li key={idx} className="flex items-start text-sm text-gray-600 leading-relaxed">
-                          <span className="text-red-500 mr-2 flex-shrink-0">✗</span>
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {/* Why Popular/Why Choose */}
+                {/* Why Popular/Why Choose - Prominent */}
                 {(tier.whyPopular || tier.whyChoose) && (
-                  <div className="mt-6 pt-6 border-t border-gray-200">
-                    <p className="text-sm text-gray-700 italic leading-relaxed">
-                      {tier.whyPopular || tier.whyChoose}
-                    </p>
+                  <div className="mt-6 bg-blue-50 border-l-4 border-polaris-blue rounded-r-xl p-5">
+                    <div className="flex items-start">
+                      <span className="text-2xl mr-3">💡</span>
+                      <p className="text-sm text-gray-800 leading-relaxed italic">
+                        {tier.whyPopular || tier.whyChoose}
+                      </p>
+                    </div>
                   </div>
                 )}
               </div>
 
-              {/* Best For */}
-              <div className="mt-6 pt-6 border-t border-gray-200">
-                <p className="text-sm text-gray-500 mb-2 font-medium">Best for:</p>
-                <p className="text-sm text-gray-700 font-semibold">{tier.bestFor}</p>
+              {/* Best For - More Prominent */}
+              <div className="mt-auto pt-6 border-t-2 border-gray-200">
+                <div className="text-center bg-gradient-to-r from-gray-50 to-gray-100 rounded-xl p-4 mb-4">
+                  <p className="text-xs text-gray-500 mb-1 uppercase tracking-wider font-semibold">Perfect For</p>
+                  <p className="text-base text-gray-900 font-bold">{tier.bestFor}</p>
+                </div>
               </div>
 
               {/* CTA */}
               <Button
                 href={tier.ctaText === 'Learn More' ? '/contact' : 'https://calendly.com/hello-exotiq/30min?back=1&month=2025-10'}
                 variant={tier.popular ? 'primary' : 'secondary'}
-                size="md"
+                size="lg"
                 fullWidth
-                className="mt-6"
+                className="mt-4 shadow-luxury-md hover:shadow-luxury-lg"
               >
                 {tier.ctaText}
               </Button>
+            </Card>
+          ))}
+        </div>
+
+        {/* Portfolio Management - Featured Full Width Card */}
+        <div className="max-w-4xl mx-auto mb-20">
+          {transactionTiers.slice(3, 4).map((tier, index) => (
+            <Card
+              key={index}
+              hover
+              padding="lg"
+              className="border-4 border-polaris-gold bg-gradient-to-br from-amber-50 via-yellow-50 to-white relative shadow-luxury-xl"
+            >
+              <div className="absolute -top-6 left-1/2 transform -translate-x-1/2">
+                <span className="bg-gradient-to-r from-amber-600 to-yellow-600 text-white px-8 py-3 rounded-full text-base font-bold whitespace-nowrap shadow-luxury-lg uppercase tracking-wide">
+                  👑 FOR FAMILY OFFICES
+                </span>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-10 pt-6">
+                {/* Left Column */}
+                <div className="text-center md:text-left">
+                  <h3 className="text-4xl font-bold text-polaris-navy mb-3">{tier.name}</h3>
+                  <p className="text-base text-gray-600 mb-6 uppercase tracking-wide font-semibold">{tier.propertyRange}</p>
+
+                  <div className="bg-gradient-to-br from-polaris-sky to-blue-50 rounded-2xl p-8 mb-6">
+                    <div className="text-sm text-gray-500 mb-2 uppercase tracking-wide font-semibold">Annual Investment</div>
+                    <p className="text-5xl font-bold text-polaris-blue mb-3">{tier.price}</p>
+                    <p className="text-base text-gray-700 italic">{tier.description}</p>
+                  </div>
+
+                  {tier.annualRetainer && (
+                    <div className="bg-white border-2 border-polaris-gold/30 rounded-2xl p-6 space-y-4">
+                      <div className="flex justify-between items-center">
+                        <span className="text-gray-700 font-medium">Annual Retainer:</span>
+                        <span className="font-bold text-polaris-navy text-lg">{tier.annualRetainer}</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-gray-700 font-medium">Transaction Fees:</span>
+                        <span className="font-bold text-polaris-navy text-lg">{tier.transactionFees}</span>
+                      </div>
+                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-4 border-2 border-green-200 mt-4">
+                        <div className="flex justify-between items-center">
+                          <span className="font-bold text-green-800">💰 Annual Savings:</span>
+                          <span className="font-bold text-green-600 text-xl">{tier.savingsAnnual}</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Right Column */}
+                <div>
+                  <div className="bg-gray-50 rounded-xl p-6 border border-gray-200 mb-6">
+                    <p className="font-bold text-polaris-navy mb-4 text-base uppercase tracking-wide">Key Benefits</p>
+                    <ul className="space-y-3">
+                      {tier.features.slice(0, 7).map((feature, idx) => (
+                        <li key={idx} className="flex items-start text-sm leading-relaxed text-gray-700">
+                          <span className="text-polaris-gold mr-3 flex-shrink-0 text-lg font-bold">★</span>
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {tier.whyChoose && (
+                    <div className="bg-amber-50 border-l-4 border-polaris-gold rounded-r-xl p-5 mb-6">
+                      <div className="flex items-start">
+                        <span className="text-2xl mr-3">💡</span>
+                        <p className="text-sm text-gray-800 leading-relaxed italic">{tier.whyChoose}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="text-center bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl p-4 mb-6">
+                    <p className="text-xs text-gray-500 mb-1 uppercase tracking-wider font-semibold">Perfect For</p>
+                    <p className="text-base text-gray-900 font-bold">{tier.bestFor}</p>
+                  </div>
+
+                  <Button
+                    href="https://calendly.com/hello-exotiq/30min?back=1&month=2025-10"
+                    variant="secondary"
+                    size="lg"
+                    fullWidth
+                    className="shadow-luxury-md hover:shadow-luxury-lg"
+                  >
+                    {tier.ctaText}
+                  </Button>
+                </div>
+              </div>
             </Card>
           ))}
         </div>
