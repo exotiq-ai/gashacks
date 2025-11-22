@@ -7,40 +7,20 @@ import Button from '../ui/Button';
 const SavingsCalculator: React.FC = () => {
   const [propertyValue, setPropertyValue] = useState(40000000); // $40M default
 
-  // Determine tier and fee based on property value
-  const getTierInfo = (value: number) => {
-    if (value >= 10000000 && value < 25000000) {
-      return {
-        name: 'Essential',
-        fee: 35000,
-        description: 'Core white-glove service',
-        color: 'bg-polaris-sky border-polaris-blue',
-        textColor: 'text-polaris-blue'
-      };
-    } else if (value >= 25000000 && value < 75000000) {
-      return {
-        name: 'Premier',
-        fee: 75000,
-        description: 'Enhanced international marketing',
-        color: 'bg-blue-50 border-blue-600',
-        textColor: 'text-blue-600'
-      };
-    } else {
-      return {
-        name: 'Elite',
-        fee: 150000,
-        description: 'Ultimate discretion & dedicated team',
-        color: 'bg-gray-900/5 border-gray-900',
-        textColor: 'text-gray-900'
-      };
-    }
+  // Most customers choose Assisted Service ($150K) - showing this as default
+  const tierInfo = {
+    name: 'Assisted Service',
+    polarisFee: 150000,
+    buyerAgentComp: propertyValue * 0.02, // 2% buyer agent compensation
+    description: 'Expert guidance with smart pricing',
+    color: 'bg-blue-50 border-blue-600',
+    textColor: 'text-blue-600'
   };
 
-  const tierInfo = getTierInfo(propertyValue);
-  const traditionalCommission = propertyValue * 0.055; // 5.5%
-  const polarisFee = tierInfo.fee;
-  const savings = traditionalCommission - polarisFee;
-  const savingsPercent = ((savings / traditionalCommission) * 100).toFixed(1);
+  const traditionalTotal = propertyValue * 0.06; // 6% traditional (3% listing + 3% buyer agent)
+  const polarisTotal = tierInfo.polarisFee + tierInfo.buyerAgentComp; // Polaris fee + buyer agent co-op
+  const savings = traditionalTotal - polarisTotal;
+  const savingsPercent = ((savings / traditionalTotal) * 100).toFixed(0);
 
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat('en-US', {
@@ -97,33 +77,46 @@ const SavingsCalculator: React.FC = () => {
         </div>
 
         {/* Comparison Cards */}
-        <div className="grid md:grid-cols-3 gap-4 mb-8">
+        <div className="grid md:grid-cols-2 gap-6 mb-8">
           {/* Traditional */}
-          <div className="bg-red-50 border-2 border-red-200 rounded-xl p-6 text-center">
-            <p className="text-sm text-gray-600 mb-2">Traditional Commission (5.5%)</p>
-            <p className="text-3xl md:text-4xl font-bold text-red-600">
-              {formatShortCurrency(traditionalCommission)}
-            </p>
-            <p className="text-xs text-gray-500 mt-2">Based on industry average</p>
-          </div>
-
-          {/* VS */}
-          <div className="flex items-center justify-center">
-            <div className="text-center">
-              <p className="text-gray-400 font-semibold">vs.</p>
-              <svg className="w-8 h-8 text-gray-400 mx-auto mt-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
+          <div className="bg-red-50 border-2 border-red-200 rounded-xl p-6">
+            <p className="text-sm text-gray-600 mb-3 text-center font-semibold">Traditional (6%)</p>
+            <div className="space-y-2 text-sm mb-3">
+              <div className="flex justify-between">
+                <span className="text-gray-600">Listing Agent (3%):</span>
+                <span className="font-semibold">{formatShortCurrency(propertyValue * 0.03)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-600">Buyer Agent (3%):</span>
+                <span className="font-semibold">{formatShortCurrency(propertyValue * 0.03)}</span>
+              </div>
+              <div className="flex justify-between pt-2 border-t border-red-200">
+                <span className="font-bold text-gray-900">Total:</span>
+                <span className="text-2xl font-bold text-red-600">{formatShortCurrency(traditionalTotal)}</span>
+              </div>
             </div>
           </div>
 
           {/* Polaris */}
-          <div className={`${tierInfo.color} border-2 rounded-xl p-6 text-center`}>
-            <p className="text-sm text-gray-600 mb-2">Polaris {tierInfo.name} Tier</p>
-            <p className={`text-3xl md:text-4xl font-bold ${tierInfo.textColor}`}>
-              {formatShortCurrency(polarisFee)}
+          <div className={`${tierInfo.color} border-2 rounded-xl p-6`}>
+            <p className="text-sm text-gray-600 mb-3 text-center font-semibold">Polaris {tierInfo.name}</p>
+            <div className="space-y-2 text-sm mb-3">
+              <div className="flex justify-between">
+                <span className="text-gray-600">Polaris Fee:</span>
+                <span className="font-semibold text-polaris-blue">{formatShortCurrency(tierInfo.polarisFee)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-600">Buyer Agent (2%):</span>
+                <span className="font-semibold text-polaris-blue">{formatShortCurrency(tierInfo.buyerAgentComp)}</span>
+              </div>
+              <div className="flex justify-between pt-2 border-t border-blue-200">
+                <span className="font-bold text-gray-900">Total:</span>
+                <span className={`text-2xl font-bold ${tierInfo.textColor}`}>{formatShortCurrency(polarisTotal)}</span>
+              </div>
+            </div>
+            <p className="text-xs text-gray-600 italic text-center mt-2">
+              Buyer agents properly compensated, your property gets shown
             </p>
-            <p className="text-xs text-gray-500 mt-2">{tierInfo.description}</p>
           </div>
         </div>
 
@@ -138,24 +131,30 @@ const SavingsCalculator: React.FC = () => {
           </p>
         </div>
 
-        {/* Tier Ranges */}
-        <div className="mt-8 p-6 bg-gray-50 rounded-xl">
-          <p className="text-sm font-semibold text-center text-gray-700 mb-4">Our Three Service Tiers:</p>
-          <div className="grid md:grid-cols-3 gap-4 text-center text-sm">
-            <div className={propertyValue < 25000000 ? 'font-bold text-polaris-blue' : 'text-gray-600'}>
-              <p className="font-semibold">Essential</p>
-              <p className="text-xs">$10M - $25M</p>
-              <p className="text-xs">$35K fee</p>
+        {/* Service Options */}
+        <div className="mt-8 p-6 bg-polaris-sky rounded-xl border-2 border-polaris-blue">
+          <p className="text-sm font-semibold text-center text-polaris-navy mb-4">Choose Your Service Level:</p>
+          <div className="grid md:grid-cols-4 gap-3 text-center text-xs">
+            <div className="text-gray-700">
+              <p className="font-semibold text-sm">Self-Service</p>
+              <p className="text-xs mt-1">$50K Polaris fee</p>
+              <p className="text-xs text-gray-500">+ Buyer agent (you pay)</p>
             </div>
-            <div className={propertyValue >= 25000000 && propertyValue < 75000000 ? 'font-bold text-blue-600' : 'text-gray-600'}>
-              <p className="font-semibold">Premier</p>
-              <p className="text-xs">$25M - $75M</p>
-              <p className="text-xs">$75K fee</p>
+            <div className="bg-white rounded-lg p-3 ring-2 ring-polaris-blue">
+              <p className="font-semibold text-sm text-polaris-blue">Assisted Service</p>
+              <p className="text-xs mt-1">$150K Polaris fee</p>
+              <p className="text-xs text-gray-500">+ 2% buyer agent</p>
+              <span className="inline-block mt-1 px-2 py-0.5 bg-polaris-blue text-white rounded text-xs font-semibold">MOST POPULAR</span>
             </div>
-            <div className={propertyValue >= 75000000 ? 'font-bold text-gray-900' : 'text-gray-600'}>
-              <p className="font-semibold">Elite</p>
-              <p className="text-xs">$75M+</p>
-              <p className="text-xs">$150K fee</p>
+            <div className="text-gray-700">
+              <p className="font-semibold text-sm">Full-Service</p>
+              <p className="text-xs mt-1">$250K total</p>
+              <p className="text-xs text-gray-500">Polaris pays buyer agent</p>
+            </div>
+            <div className="text-gray-700">
+              <p className="font-semibold text-sm">Portfolio</p>
+              <p className="text-xs mt-1">$200K-$500K/year</p>
+              <p className="text-xs text-gray-500">4+ properties</p>
             </div>
           </div>
         </div>

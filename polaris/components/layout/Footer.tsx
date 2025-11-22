@@ -93,14 +93,26 @@ const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="border-t border-polaris-navy-light py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-gray-400 text-sm">
-              © {currentYear} Polaris. All rights reserved.
-            </p>
-            <div className="flex items-center space-x-4">
+          <div className="flex flex-col items-center space-y-4">
+            {/* Licensing Disclosure */}
+            <div className="text-center">
+              <p className="text-gray-400 text-xs mb-1">
+                Polaris Real Estate | Licensed Florida Real Estate Brokerage
+              </p>
+              <p className="text-gray-500 text-xs">
+                License #[TO BE OBTAINED] | Qualifying Broker: [Name], License #[NUMBER]
+              </p>
+              <p className="text-gray-500 text-xs mt-1">
+                $2M Errors & Omissions Insurance | Member: Miami Association of Realtors
+              </p>
+            </div>
+
+            <div className="flex flex-col md:flex-row justify-center items-center gap-4 text-gray-400 text-xs">
+              <span>© {currentYear} Polaris. All rights reserved.</span>
+              <span className="hidden md:inline">|</span>
               <a
                 href="mailto:founders@polaris.estate"
-                className="text-gray-400 hover:text-polaris-blue transition-colors text-sm"
+                className="hover:text-polaris-blue transition-colors"
               >
                 founders@polaris.estate
               </a>
