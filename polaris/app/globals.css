@@ -2,11 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Font imports */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
+/* Font imports - Premium weights for luxury feel */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-  /* Color variables (CSS custom properties for additional flexibility) */
+  /* Color variables */
   --polaris-navy-dark: #0a1628;
   --polaris-navy: #0a2540;
   --polaris-navy-light: #1a3a5f;
@@ -19,8 +19,18 @@
   --polaris-gold-light: #d4b978;
 
   /* Font variables */
-  --font-inter: 'Inter', sans-serif;
-  --font-playfair: 'Playfair Display', serif;
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+
+  /* Luxury spacing scale (generous for UHNW feel) */
+  --space-xs: 0.5rem;    /* 8px */
+  --space-sm: 1rem;      /* 16px */
+  --space-md: 1.5rem;    /* 24px */
+  --space-lg: 2rem;      /* 32px */
+  --space-xl: 3rem;      /* 48px */
+  --space-2xl: 4rem;     /* 64px */
+  --space-3xl: 6rem;     /* 96px */
+  --space-4xl: 8rem;     /* 128px */
 }
 
 @layer base {
@@ -28,52 +38,159 @@
     @apply border-gray-200;
   }
 
-  body {
-    @apply font-inter text-gray-800 antialiased;
-    font-feature-settings: 'rlig' 1, 'calt' 1;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-playfair text-polaris-navy tracking-tight;
-  }
-
-  /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply font-inter text-gray-800 antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1, 'ss01' 1;
+    line-height: 1.7;
+    letter-spacing: -0.011em;
+  }
+
+  /* Luxury typography hierarchy */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair text-polaris-navy;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    @apply text-5xl md:text-6xl lg:text-7xl;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+    font-weight: 700;
+  }
+
+  h3 {
+    @apply text-3xl md:text-4xl;
+    font-weight: 700;
+  }
+
+  h4 {
+    @apply text-2xl md:text-3xl;
+    font-weight: 600;
+  }
+
+  h5 {
+    @apply text-xl md:text-2xl;
+    font-weight: 600;
+  }
+
+  h6 {
+    @apply text-lg md:text-xl;
+    font-weight: 600;
+  }
+
+  /* Paragraph and body text luxury styling */
+  p {
+    line-height: 1.8;
+    letter-spacing: -0.01em;
   }
 
   /* Focus styles for accessibility */
   *:focus-visible {
-    @apply outline-none ring-2 ring-polaris-blue ring-offset-2;
+    @apply outline-none ring-2 ring-polaris-blue ring-offset-4;
+    transition: all 0.2s ease;
+  }
+
+  /* Selection styling */
+  ::selection {
+    @apply bg-polaris-blue text-white;
+  }
+
+  ::-moz-selection {
+    @apply bg-polaris-blue text-white;
   }
 }
 
 @layer components {
-  /* Container utility */
+  /* Container with luxury max-width and generous padding */
   .container-polaris {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply max-w-7xl mx-auto;
+    padding-left: clamp(1.5rem, 5vw, 3rem);
+    padding-right: clamp(1.5rem, 5vw, 3rem);
   }
 
-  /* Section spacing */
+  /* Section spacing - generous vertical rhythm */
   .section-padding {
-    @apply py-16 md:py-24 lg:py-32;
+    padding-top: clamp(4rem, 8vw, 8rem);
+    padding-bottom: clamp(4rem, 8vw, 8rem);
+  }
+
+  /* Luxury prose styling */
+  .prose-luxury {
+    @apply text-gray-700;
+    font-size: clamp(1.0625rem, 1.5vw, 1.125rem);
+    line-height: 1.8;
+    letter-spacing: -0.01em;
+  }
+
+  .prose-luxury p {
+    margin-bottom: 1.5em;
+  }
+
+  .prose-luxury p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Premium card elevation */
+  .card-luxury {
+    @apply bg-white rounded-2xl border border-gray-100;
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.02),
+      0 4px 8px rgba(0, 0, 0, 0.02),
+      0 12px 24px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-luxury:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 4px 8px rgba(0, 0, 0, 0.03),
+      0 12px 24px rgba(0, 0, 0, 0.04),
+      0 24px 48px rgba(0, 0, 0, 0.06);
   }
 }
 
 @layer utilities {
-  /* Custom utilities */
+  /* Text balance for headings */
   .text-balance {
     text-wrap: balance;
   }
 
-  /* Gradient text */
+  /* Gradient text with luxury feel */
   .gradient-text {
-    @apply bg-gradient-to-r from-polaris-navy to-polaris-blue bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-polaris-navy via-polaris-blue to-polaris-blue-light bg-clip-text text-transparent;
   }
 
-  /* Glass morphism effect */
+  /* Glass morphism - subtle luxury effect */
   .glass {
-    @apply bg-white/80 backdrop-blur-md border border-white/20;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  /* Premium button gradient */
+  .btn-gradient {
+    @apply bg-gradient-to-r from-polaris-blue to-polaris-blue-dark;
+    transition: all 0.3s ease;
+  }
+
+  .btn-gradient:hover {
+    @apply from-polaris-blue-dark to-polaris-blue;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(26, 115, 232, 0.25);
   }
 }
 
@@ -89,19 +206,37 @@
   }
 }
 
-/* Custom scrollbar (optional, for modern luxury feel) */
+/* Custom scrollbar - luxury feel */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 12px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-gray-100;
+  @apply bg-gray-50;
 }
 
 ::-webkit-scrollbar-thumb {
   @apply bg-polaris-navy rounded-full;
+  border: 3px solid transparent;
+  background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-polaris-blue;
+}
+
+/* Smooth animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
 }

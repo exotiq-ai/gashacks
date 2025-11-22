@@ -16,16 +16,16 @@ const Card: React.FC<CardProps> = ({
   padding = 'md',
 }) => {
   const paddingClasses = {
-    sm: 'p-4',
-    md: 'p-6',
-    lg: 'p-8',
+    sm: 'p-6',
+    md: 'p-8',
+    lg: 'p-10',
   };
 
   return (
     <div
       className={`
-        bg-white rounded-xl shadow-md
-        ${hover ? 'transition-all duration-300 hover:-translate-y-1 hover:shadow-xl' : ''}
+        bg-white rounded-2xl border border-gray-100 shadow-luxury
+        ${hover ? 'transition-all duration-300 ease-luxury hover:-translate-y-2 hover:shadow-luxury-lg' : ''}
         ${paddingClasses[padding]}
         ${className}
       `}

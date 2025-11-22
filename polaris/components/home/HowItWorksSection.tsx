@@ -58,38 +58,38 @@ const HowItWorksSection: React.FC = () => {
 
   return (
     <Section background="sky" padding="lg" className="scroll-mt-20" id="how-it-works">
-      <div className="text-center mb-16">
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-playfair font-bold text-polaris-navy mb-4">
+      <div className="text-center mb-20">
+        <h2 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-polaris-navy mb-6">
           Intelligent Technology. Human Excellence.
         </h2>
-        <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+        <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
           The perfect balance of AI efficiency and white-glove service
         </p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-8">
+      <div className="grid md:grid-cols-3 gap-10">
         {features.map((feature, index) => (
           <Card key={index} hover padding="lg" className="text-center">
             {/* Icon */}
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-polaris-blue/10 text-polaris-blue mb-6">
+            <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-polaris-blue/10 text-polaris-blue mb-8">
               {feature.icon}
             </div>
 
             {/* Title */}
-            <h3 className="text-xl md:text-2xl font-semibold text-polaris-navy mb-3">
+            <h3 className="text-2xl md:text-3xl font-semibold text-polaris-navy mb-4">
               {feature.title}
             </h3>
 
             {/* Description */}
-            <p className="text-gray-600 mb-6">
+            <p className="text-base text-gray-700 mb-8 leading-relaxed">
               {feature.description}
             </p>
 
             {/* Items */}
-            <ul className="space-y-2 text-left">
+            <ul className="space-y-3 text-left">
               {feature.items.map((item, itemIndex) => (
-                <li key={itemIndex} className="flex items-start text-sm text-gray-600">
-                  <span className="text-polaris-blue mr-2">•</span>
+                <li key={itemIndex} className="flex items-start text-base text-gray-700 leading-relaxed">
+                  <span className="text-polaris-blue mr-3 flex-shrink-0">•</span>
                   <span>{item}</span>
                 </li>
               ))}

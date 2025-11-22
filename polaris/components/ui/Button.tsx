@@ -28,9 +28,9 @@ const Button: React.FC<ButtonProps> = ({
 }) => {
   const baseStyles = `
     inline-flex items-center justify-center
-    font-medium rounded-lg
-    transition-all duration-200
-    focus:outline-none focus:ring-2 focus:ring-offset-2
+    font-semibold rounded-xl
+    transition-all duration-300 ease-luxury
+    focus:outline-none focus:ring-2 focus:ring-offset-4
     disabled:opacity-50 disabled:cursor-not-allowed
     ${fullWidth ? 'w-full' : ''}
   `;
@@ -40,32 +40,36 @@ const Button: React.FC<ButtonProps> = ({
       bg-polaris-blue text-white
       hover:bg-polaris-blue-dark
       focus:ring-polaris-blue
-      shadow-md hover:shadow-blue
-      transform hover:-translate-y-0.5
+      shadow-luxury-md hover:shadow-blue
+      transform hover:-translate-y-1
     `,
     secondary: `
       bg-polaris-navy text-white
       hover:bg-polaris-navy-light
       focus:ring-polaris-navy
-      shadow-md hover:shadow-lg
-      transform hover:-translate-y-0.5
+      shadow-luxury-md hover:shadow-luxury-lg
+      transform hover:-translate-y-1
     `,
     ghost: `
       bg-transparent text-polaris-blue border-2 border-polaris-blue
       hover:bg-polaris-blue hover:text-white
       focus:ring-polaris-blue
+      shadow-luxury-sm hover:shadow-luxury-md
+      transform hover:-translate-y-0.5
     `,
     outline: `
       bg-transparent text-white border-2 border-white
       hover:bg-white hover:text-polaris-navy
       focus:ring-white
+      shadow-luxury-sm hover:shadow-luxury-md
+      transform hover:-translate-y-0.5
     `,
   };
 
   const sizes = {
-    sm: 'px-4 py-2 text-sm',
-    md: 'px-6 py-3 text-base',
-    lg: 'px-8 py-4 text-lg',
+    sm: 'px-5 py-2.5 text-sm',
+    md: 'px-8 py-3.5 text-base',
+    lg: 'px-10 py-4.5 text-lg',
   };
 
   const combinedClassName = `

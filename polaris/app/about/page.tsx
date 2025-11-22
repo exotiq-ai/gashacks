@@ -18,13 +18,13 @@ export default function About() {
     },
     {
       title: 'Technology + Human',
-      description: 'AI efficiency with dedicated advisors',
-      detail: 'Never self-service',
+      description: 'Human expertise amplified by AI',
+      detail: 'Never self-service only',
     },
     {
       title: 'Transparent Pricing',
-      description: 'Tiered pricing: $35K-$150K',
-      detail: 'Matched to your property value',
+      description: 'Smart pricing: $50K-$250K',
+      detail: 'Matched to your service needs',
     },
     {
       title: 'National Platform',
@@ -40,10 +40,10 @@ export default function About() {
       {/* Hero */}
       <Section background="navy" padding="xl">
         <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold mb-6">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-playfair font-bold mb-8">
             Guiding UHNW Real Estate with Intelligence and Integrity
           </h1>
-          <p className="text-xl text-polaris-gold">
+          <p className="text-2xl text-polaris-gold leading-relaxed">
             We're building the North Star of luxury real estate
           </p>
         </div>
@@ -52,42 +52,42 @@ export default function About() {
       {/* Mission */}
       <Section background="white" padding="lg">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-playfair font-bold text-polaris-navy mb-8">
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold text-polaris-navy mb-10">
             Why We Exist
           </h2>
 
           <div className="prose prose-lg max-w-none">
-            <p className="text-gray-700 leading-relaxed mb-6">
+            <p className="text-lg text-gray-700 leading-relaxed mb-8">
               The luxury real estate industry has operated the same way for decades: opaque practices,
               misaligned incentives, and exorbitant fees that provide minimal value to clients. For
               ultra-high-net-worth individuals transacting properties valued at $10M-$100M, traditional
               commissions represent an absurd tax on wealth—often $600K to $3M per transaction.
             </p>
 
-            <p className="text-gray-700 leading-relaxed mb-6">
+            <p className="text-lg text-gray-700 leading-relaxed mb-8">
               We believe there's a better way.
             </p>
 
-            <p className="text-gray-700 leading-relaxed mb-6">
+            <p className="text-lg text-gray-700 leading-relaxed mb-8">
               Polaris combines sophisticated artificial intelligence with white-glove human service to
               deliver exceptional outcomes at a fraction of traditional costs. We're not here to disrupt
               for disruption's sake. We're here to elevate the entire UHNW real estate experience.
             </p>
 
-            <p className="text-gray-700 leading-relaxed mb-6">
+            <p className="text-lg text-gray-700 leading-relaxed mb-8">
               Our platform leverages AI for what technology does best—data analysis, market insights,
               document processing, and efficiency—while our dedicated advisors provide what only humans
               can: judgment, negotiation expertise, relationship building, and truly personalized service.
             </p>
 
-            <p className="text-gray-700 leading-relaxed">
+            <p className="text-lg text-gray-700 leading-relaxed">
               This is luxury real estate reimagined. This is your North Star.
             </p>
           </div>
 
           {/* Pull Quote */}
-          <div className="my-12 py-8 border-t border-b border-polaris-gold/30">
-            <blockquote className="text-2xl md:text-3xl font-playfair text-center text-polaris-gold italic">
+          <div className="my-16 py-10 border-t border-b border-polaris-gold/30">
+            <blockquote className="text-3xl md:text-4xl font-playfair text-center text-polaris-gold italic">
               "Intelligence. Integrity. Excellence."
             </blockquote>
           </div>
@@ -96,22 +96,22 @@ export default function About() {
 
       {/* What Sets Us Apart */}
       <Section background="sky" padding="lg">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-playfair font-bold text-polaris-navy mb-4">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-polaris-navy mb-6">
             What Sets Polaris Apart
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
           {differentiators.map((item, index) => (
             <Card key={index} padding="lg" className="text-center">
-              <h3 className="text-xl font-semibold text-polaris-navy mb-3">
+              <h3 className="text-2xl font-semibold text-polaris-navy mb-4">
                 {item.title}
               </h3>
-              <p className="text-gray-700 mb-2">
+              <p className="text-base text-gray-700 mb-3 leading-relaxed">
                 {item.description}
               </p>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-gray-600 leading-relaxed">
                 {item.detail}
               </p>
             </Card>
@@ -122,22 +122,22 @@ export default function About() {
       {/* Team Section */}
       <Section background="white" padding="lg">
         <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-playfair font-bold text-polaris-navy mb-6">
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold text-polaris-navy mb-8">
             Led by Industry Veterans
           </h2>
 
           <Card padding="lg">
-            <p className="text-gray-700 leading-relaxed mb-6">
+            <p className="text-lg text-gray-700 leading-relaxed mb-8">
               We're assembling a world-class team of real estate, technology, and luxury service experts.
               Our leadership will bring decades of combined experience from top-tier firms in proptech,
               private equity, and ultra-high-net-worth services.
             </p>
-            <p className="text-polaris-blue font-semibold">
+            <p className="text-polaris-blue font-semibold text-lg mb-4">
               Interested in joining Polaris? We're hiring exceptional talent.
             </p>
             <a
               href="mailto:founders@polaris.estate"
-              className="inline-block mt-4 text-polaris-blue hover:text-polaris-blue-dark underline"
+              className="inline-block text-polaris-blue hover:text-polaris-blue-dark underline text-base font-medium"
             >
               View Opportunities →
             </a>
@@ -148,17 +148,17 @@ export default function About() {
       {/* Investors & Advisors */}
       <Section background="gray" padding="lg">
         <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-playfair font-bold text-polaris-navy mb-6">
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold text-polaris-navy mb-8">
             Backed by Leading Investors
           </h2>
 
-          <p className="text-gray-700 leading-relaxed mb-6">
+          <p className="text-lg text-gray-700 leading-relaxed mb-8">
             We're raising a $5M seed round to launch our national platform and establish Polaris as the
             premier UHNW real estate solution. Our vision is backed by strategic advisors from leading
             proptech companies, luxury brands, and venture capital firms.
           </p>
 
-          <p className="text-gray-600">
+          <p className="text-base text-gray-600 leading-relaxed">
             Interested investors can reach out to:{' '}
             <a
               href="mailto:founders@polaris.estate"

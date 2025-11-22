@@ -120,10 +120,10 @@ export default function Pricing() {
       {/* Hero */}
       <Section background="navy" padding="xl">
         <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold mb-6">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-playfair font-bold mb-8">
             Smart Pricing for Luxury Real Estate
           </h1>
-          <p className="text-xl text-gray-300">
+          <p className="text-xl md:text-2xl text-gray-300 leading-relaxed">
             Save $1.45M-$1.75M compared to traditional 6% compensation while ensuring your property receives full market exposure.
           </p>
         </div>
@@ -131,46 +131,46 @@ export default function Pricing() {
 
       {/* Transaction Pricing */}
       <Section background="white" padding="lg">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-playfair font-bold text-polaris-navy mb-4">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-polaris-navy mb-6">
             Transaction Pricing
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
             Four service tiers designed to maximize your savings while ensuring buyer agents are properly compensated
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto mb-16">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto mb-20">
           {transactionTiers.map((tier, index) => (
             <Card key={index} hover padding="lg" className={`border-2 ${tier.color} ${tier.popular ? 'ring-2 ring-polaris-blue scale-105' : ''} relative flex flex-col`}>
               {tier.popular && (
                 <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <span className="bg-polaris-blue text-white px-4 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
+                  <span className="bg-polaris-blue text-white px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap shadow-blue">
                     MOST POPULAR
                   </span>
                 </div>
               )}
 
               {/* Tier Name */}
-              <h3 className="text-xl font-bold text-polaris-navy mb-2 text-center">
+              <h3 className="text-2xl font-bold text-polaris-navy mb-3 text-center">
                 {tier.name}
               </h3>
 
               {/* Property Range */}
-              <p className="text-sm text-gray-600 text-center mb-4">
+              <p className="text-base text-gray-600 text-center mb-6">
                 {tier.name === 'Portfolio Management' ? tier.propertyRange : `Best For: ${tier.propertyRange}`}
               </p>
 
               {/* Price */}
-              <div className="text-center mb-4">
-                <p className="text-3xl md:text-4xl font-bold text-polaris-blue mb-2">{tier.price}</p>
-                <p className="text-xs text-gray-500">{tier.description}</p>
+              <div className="text-center mb-6">
+                <p className="text-4xl md:text-5xl font-bold text-polaris-blue mb-3">{tier.price}</p>
+                <p className="text-sm text-gray-600">{tier.description}</p>
               </div>
 
               {/* Pricing Breakdown for Transaction Tiers */}
               {tier.polarisFee && (
-                <div className="bg-polaris-sky rounded-lg p-4 mb-4">
-                  <div className="space-y-2 text-xs">
+                <div className="bg-polaris-sky rounded-xl p-6 mb-6">
+                  <div className="space-y-3 text-sm">
                     <div className="flex justify-between">
                       <span className="text-gray-700">Polaris Fee:</span>
                       <span className="font-semibold text-polaris-navy">{tier.polarisFee}</span>
@@ -179,7 +179,7 @@ export default function Pricing() {
                       <span className="text-gray-700">Buyer Agent:</span>
                       <span className="font-semibold text-polaris-navy">{tier.buyerAgentComp.split('(')[0]}</span>
                     </div>
-                    <div className="flex justify-between pt-2 border-t border-gray-300">
+                    <div className="flex justify-between pt-3 border-t border-gray-300">
                       <span className="font-semibold text-gray-900">Total Cost:</span>
                       <span className="font-bold text-polaris-blue">{tier.totalCost}</span>
                     </div>
@@ -187,7 +187,7 @@ export default function Pricing() {
                       <span className="text-gray-700">vs. Traditional:</span>
                       <span className="text-sm text-gray-500 line-through">{tier.traditional}</span>
                     </div>
-                    <div className="flex justify-between pt-1">
+                    <div className="flex justify-between pt-2">
                       <span className="font-semibold text-green-700">You Save:</span>
                       <span className="font-bold text-green-600">{tier.savingsVsTraditional}</span>
                     </div>
@@ -197,8 +197,8 @@ export default function Pricing() {
 
               {/* Portfolio Management Breakdown */}
               {tier.annualRetainer && (
-                <div className="bg-polaris-sky rounded-lg p-4 mb-4">
-                  <div className="space-y-2 text-xs">
+                <div className="bg-polaris-sky rounded-xl p-6 mb-6">
+                  <div className="space-y-3 text-sm">
                     <div className="flex justify-between">
                       <span className="text-gray-700">Annual Retainer:</span>
                       <span className="font-semibold text-polaris-navy">{tier.annualRetainer}</span>
@@ -207,7 +207,7 @@ export default function Pricing() {
                       <span className="text-gray-700">Transaction Fees:</span>
                       <span className="font-semibold text-polaris-navy">{tier.transactionFees}</span>
                     </div>
-                    <div className="flex justify-between pt-2 border-t border-gray-300">
+                    <div className="flex justify-between pt-3 border-t border-gray-300">
                       <span className="font-semibold text-green-700">Annual Savings:</span>
                       <span className="font-bold text-green-600">{tier.savingsAnnual}</span>
                     </div>
@@ -216,13 +216,13 @@ export default function Pricing() {
               )}
 
               {/* Features */}
-              <div className="mb-4 flex-1">
-                <p className="font-semibold text-polaris-navy mb-3 text-sm">What's Included:</p>
-                <ul className="space-y-2">
+              <div className="mb-6 flex-1">
+                <p className="font-semibold text-polaris-navy mb-4 text-base">What's Included:</p>
+                <ul className="space-y-2.5">
                   {tier.features.map((feature, idx) => (
-                    <li key={idx} className={`flex items-start text-xs ${feature.includes('PLUS') || feature.includes('Everything') ? 'font-semibold text-polaris-blue mt-2' : 'text-gray-600'}`}>
+                    <li key={idx} className={`flex items-start text-sm leading-relaxed ${feature.includes('PLUS') || feature.includes('Everything') ? 'font-semibold text-polaris-blue mt-3' : 'text-gray-700'}`}>
                       {!feature.includes('PLUS') && !feature.includes('Everything') && (
-                        <span className="text-green-500 mr-2 flex-shrink-0 text-sm">✓</span>
+                        <span className="text-green-500 mr-2 flex-shrink-0 text-base">✓</span>
                       )}
                       <span>{feature}</span>
                     </li>
@@ -231,11 +231,11 @@ export default function Pricing() {
 
                 {/* Not Included (for Self-Service) */}
                 {tier.notIncluded && (
-                  <div className="mt-4 pt-4 border-t border-gray-200">
-                    <p className="font-semibold text-red-600 mb-2 text-sm">Not Included:</p>
-                    <ul className="space-y-1">
+                  <div className="mt-6 pt-6 border-t border-gray-200">
+                    <p className="font-semibold text-red-600 mb-3 text-base">Not Included:</p>
+                    <ul className="space-y-2">
                       {tier.notIncluded.map((feature, idx) => (
-                        <li key={idx} className="flex items-start text-xs text-gray-500">
+                        <li key={idx} className="flex items-start text-sm text-gray-600 leading-relaxed">
                           <span className="text-red-500 mr-2 flex-shrink-0">✗</span>
                           <span>{feature}</span>
                         </li>
@@ -246,8 +246,8 @@ export default function Pricing() {
 
                 {/* Why Popular/Why Choose */}
                 {(tier.whyPopular || tier.whyChoose) && (
-                  <div className="mt-4 pt-4 border-t border-gray-200">
-                    <p className="text-xs text-gray-700 italic">
+                  <div className="mt-6 pt-6 border-t border-gray-200">
+                    <p className="text-sm text-gray-700 italic leading-relaxed">
                       {tier.whyPopular || tier.whyChoose}
                     </p>
                   </div>
@@ -255,18 +255,18 @@ export default function Pricing() {
               </div>
 
               {/* Best For */}
-              <div className="mt-4 pt-4 border-t border-gray-200">
-                <p className="text-xs text-gray-500 mb-1">Best for:</p>
-                <p className="text-xs text-gray-700 font-medium">{tier.bestFor}</p>
+              <div className="mt-6 pt-6 border-t border-gray-200">
+                <p className="text-sm text-gray-500 mb-2 font-medium">Best for:</p>
+                <p className="text-sm text-gray-700 font-semibold">{tier.bestFor}</p>
               </div>
 
               {/* CTA */}
               <Button
                 href={tier.ctaText === 'Learn More' ? '/contact' : 'https://calendly.com/hello-exotiq/30min?back=1&month=2025-10'}
-                variant={tier.popular ? 'primary' : 'outline'}
-                size="sm"
+                variant={tier.popular ? 'primary' : 'secondary'}
+                size="md"
                 fullWidth
-                className="mt-4"
+                className="mt-6"
               >
                 {tier.ctaText}
               </Button>
@@ -275,48 +275,48 @@ export default function Pricing() {
         </div>
 
         {/* Example Comparison on $40M Property */}
-        <div className="max-w-5xl mx-auto mb-16">
-          <h3 className="text-2xl font-bold text-polaris-navy mb-6 text-center">Example: $40M Miami Waterfront Estate</h3>
+        <div className="max-w-6xl mx-auto mb-20">
+          <h3 className="text-3xl md:text-4xl font-playfair font-bold text-polaris-navy mb-8 text-center">Example: $40M Miami Waterfront Estate</h3>
           <div className="overflow-x-auto">
-            <table className="w-full bg-white shadow-lg rounded-lg overflow-hidden">
+            <table className="w-full bg-white shadow-luxury-lg rounded-2xl overflow-hidden">
               <thead className="bg-polaris-navy text-white">
                 <tr>
-                  <th className="px-6 py-4 text-left font-semibold">Model</th>
-                  <th className="px-6 py-4 text-right font-semibold">Listing Side</th>
-                  <th className="px-6 py-4 text-right font-semibold">Buyer Side</th>
-                  <th className="px-6 py-4 text-right font-semibold">Total</th>
-                  <th className="px-6 py-4 text-right font-semibold">Seller Savings</th>
+                  <th className="px-6 py-5 text-left font-semibold text-base">Model</th>
+                  <th className="px-6 py-5 text-right font-semibold text-base">Listing Side</th>
+                  <th className="px-6 py-5 text-right font-semibold text-base">Buyer Side</th>
+                  <th className="px-6 py-5 text-right font-semibold text-base">Total</th>
+                  <th className="px-6 py-5 text-right font-semibold text-base">Seller Savings</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
-                <tr className="hover:bg-gray-50">
-                  <td className="px-6 py-4 font-medium">Traditional</td>
-                  <td className="px-6 py-4 text-right text-red-600">$1.2M (3%)</td>
-                  <td className="px-6 py-4 text-right text-red-600">$1.2M (3%)</td>
-                  <td className="px-6 py-4 text-right font-bold text-red-600">$2.4M</td>
-                  <td className="px-6 py-4 text-right">-</td>
+                <tr className="hover:bg-gray-50 transition-colors">
+                  <td className="px-6 py-5 font-medium text-sm">Traditional</td>
+                  <td className="px-6 py-5 text-right text-red-600 text-sm">$1.2M (3%)</td>
+                  <td className="px-6 py-5 text-right text-red-600 text-sm">$1.2M (3%)</td>
+                  <td className="px-6 py-5 text-right font-bold text-red-600">$2.4M</td>
+                  <td className="px-6 py-5 text-right">-</td>
                 </tr>
-                <tr className="hover:bg-gray-50 bg-yellow-50">
-                  <td className="px-6 py-4 font-medium">Low-Commission Competitors</td>
-                  <td className="px-6 py-4 text-right">$50K</td>
-                  <td className="px-6 py-4 text-right">$50K</td>
-                  <td className="px-6 py-4 text-right font-bold">$100K</td>
-                  <td className="px-6 py-4 text-right text-sm">
+                <tr className="hover:bg-gray-50 bg-yellow-50 transition-colors">
+                  <td className="px-6 py-5 font-medium text-sm">Low-Commission Competitors</td>
+                  <td className="px-6 py-5 text-right text-sm">$50K</td>
+                  <td className="px-6 py-5 text-right text-sm">$50K</td>
+                  <td className="px-6 py-5 text-right font-bold">$100K</td>
+                  <td className="px-6 py-5 text-right text-sm">
                     $2.3M*<br/>
                     <span className="text-xs text-red-600">*Properties often don't sell</span>
                   </td>
                 </tr>
-                <tr className="hover:bg-gray-50 bg-green-50 ring-2 ring-green-500">
-                  <td className="px-6 py-4 font-medium">Polaris (Assisted Service)</td>
-                  <td className="px-6 py-4 text-right text-polaris-blue font-semibold">$150K</td>
-                  <td className="px-6 py-4 text-right text-polaris-blue font-semibold">$800K (2%)</td>
-                  <td className="px-6 py-4 text-right font-bold text-polaris-blue">$950K</td>
-                  <td className="px-6 py-4 text-right font-bold text-green-600">$1.45M (60%)</td>
+                <tr className="hover:bg-gray-50 bg-green-50 ring-2 ring-green-500 transition-colors">
+                  <td className="px-6 py-5 font-medium text-sm">Polaris (Assisted Service)</td>
+                  <td className="px-6 py-5 text-right text-polaris-blue font-semibold text-sm">$150K</td>
+                  <td className="px-6 py-5 text-right text-polaris-blue font-semibold text-sm">$800K (2%)</td>
+                  <td className="px-6 py-5 text-right font-bold text-polaris-blue">$950K</td>
+                  <td className="px-6 py-5 text-right font-bold text-green-600">$1.45M (60%)</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p className="text-sm text-gray-600 mt-4 text-center italic">
+          <p className="text-base text-gray-600 mt-6 text-center italic leading-relaxed">
             * Low-compensation properties often don't sell because buyer's agents refuse to show them.
           </p>
         </div>
@@ -324,42 +324,42 @@ export default function Pricing() {
 
       {/* Why Buyer's Agents Love Polaris */}
       <Section background="sky" padding="lg">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-playfair font-bold text-polaris-navy mb-6 text-center">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-polaris-navy mb-8 text-center">
             Why Buyer's Agents Show Polaris Properties
           </h2>
-          <p className="text-lg text-gray-700 mb-8 text-center">
+          <p className="text-xl text-gray-700 mb-12 text-center leading-relaxed max-w-4xl mx-auto">
             Unlike low-compensation competitors whose listings get avoided, Polaris properties receive full market exposure because buyer's agents earn competitive 2% compensation. On a $40M property, that's $800K—the same as they'd earn with traditional brokerages.
           </p>
 
           <Card padding="lg" className="bg-white">
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid md:grid-cols-2 gap-10">
               <div>
-                <h3 className="text-xl font-semibold text-polaris-navy mb-4">The Polaris Insight:</h3>
-                <p className="text-gray-700 mb-4">
+                <h3 className="text-2xl font-semibold text-polaris-navy mb-6">The Polaris Insight:</h3>
+                <p className="text-base text-gray-700 mb-5 leading-relaxed">
                   Polaris competes on the <strong>listing side</strong> (where we deliver superior value through AI-powered efficiency) while cooperating on the <strong>buyer side</strong> (ensuring properties get shown and sold).
                 </p>
-                <p className="text-gray-700">
+                <p className="text-base text-gray-700 leading-relaxed">
                   This is our key competitive advantage: compete where we have advantage, cooperate where necessary.
                 </p>
               </div>
-              <div className="bg-polaris-sky p-6 rounded-lg">
-                <h4 className="font-semibold text-polaris-navy mb-4">Buyer Agent Earnings on $40M Property:</h4>
-                <div className="space-y-3">
+              <div className="bg-polaris-sky p-8 rounded-xl">
+                <h4 className="font-semibold text-polaris-navy mb-6 text-lg">Buyer Agent Earnings on $40M Property:</h4>
+                <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <span className="text-gray-700">Traditional Brokerage:</span>
-                    <span className="font-bold text-lg">$1.2M (3%)</span>
+                    <span className="text-gray-700 text-sm">Traditional Brokerage:</span>
+                    <span className="font-bold text-xl">$1.2M (3%)</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-gray-700">Polaris (Assisted):</span>
-                    <span className="font-bold text-lg text-polaris-blue">$800K (2%)</span>
+                    <span className="text-gray-700 text-sm">Polaris (Assisted):</span>
+                    <span className="font-bold text-xl text-polaris-blue">$800K (2%)</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-gray-700">Low-Cost Competitor:</span>
-                    <span className="font-bold text-lg text-red-600">$50K</span>
+                    <span className="text-gray-700 text-sm">Low-Cost Competitor:</span>
+                    <span className="font-bold text-xl text-red-600">$50K</span>
                   </div>
                 </div>
-                <p className="text-xs text-gray-600 mt-4 italic">
+                <p className="text-sm text-gray-600 mt-6 italic leading-relaxed">
                   Polaris pays competitive compensation. Your property gets shown.
                 </p>
               </div>
@@ -370,71 +370,71 @@ export default function Pricing() {
 
       {/* FAQ Section */}
       <Section background="white" padding="lg">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-playfair font-bold text-polaris-navy mb-8 text-center">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-polaris-navy mb-12 text-center">
             Pricing Questions
           </h2>
 
-          <div className="space-y-4">
-            <details className="group bg-white rounded-lg shadow-md overflow-hidden">
-              <summary className="flex justify-between items-center cursor-pointer p-6 hover:bg-gray-50">
-                <h3 className="text-lg font-semibold text-polaris-navy">
+          <div className="space-y-6">
+            <details className="group bg-white rounded-2xl shadow-luxury border border-gray-100 overflow-hidden transition-all">
+              <summary className="flex justify-between items-center cursor-pointer p-8 hover:bg-gray-50 transition-colors">
+                <h3 className="text-xl font-semibold text-polaris-navy pr-4">
                   How do you ensure buyer's agents will show Polaris listings?
                 </h3>
-                <svg className="w-6 h-6 text-polaris-blue transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-7 h-7 text-polaris-blue transform group-open:rotate-180 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </summary>
-              <div className="px-6 pb-6">
-                <p className="text-gray-600 leading-relaxed">
+              <div className="px-8 pb-8">
+                <p className="text-base text-gray-700 leading-relaxed">
                   Buyer's agents earn competitive 2% compensation ($800K on a $40M property), the same as they'd earn with traditional brokerages. This ensures Polaris properties receive full market exposure. Unlike low-compensation competitors whose listings get avoided, Polaris properties are actively shown because agents are properly compensated. Polaris competes on the listing side (where we deliver superior value) while cooperating on the buyer side (ensuring properties get shown and sold).
                 </p>
               </div>
             </details>
 
-            <details className="group bg-white rounded-lg shadow-md overflow-hidden">
-              <summary className="flex justify-between items-center cursor-pointer p-6 hover:bg-gray-50">
-                <h3 className="text-lg font-semibold text-polaris-navy">
+            <details className="group bg-white rounded-2xl shadow-luxury border border-gray-100 overflow-hidden transition-all">
+              <summary className="flex justify-between items-center cursor-pointer p-8 hover:bg-gray-50 transition-colors">
+                <h3 className="text-xl font-semibold text-polaris-navy pr-4">
                   How do I know which tier is right for me?
                 </h3>
-                <svg className="w-6 h-6 text-polaris-blue transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-7 h-7 text-polaris-blue transform group-open:rotate-180 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </summary>
-              <div className="px-6 pb-6">
-                <p className="text-gray-600 leading-relaxed">
+              <div className="px-8 pb-8">
+                <p className="text-base text-gray-700 leading-relaxed">
                   Tiers are based on your service needs and how much buyer agent compensation you want Polaris to handle. During your complimentary consultation, we'll recommend the right tier based on your property, timeline, and goals. Most clients (60-70%) choose Assisted Service for the optimal balance of expert guidance and cost savings.
                 </p>
               </div>
             </details>
 
-            <details className="group bg-white rounded-lg shadow-md overflow-hidden">
-              <summary className="flex justify-between items-center cursor-pointer p-6 hover:bg-gray-50">
-                <h3 className="text-lg font-semibold text-polaris-navy">
+            <details className="group bg-white rounded-2xl shadow-luxury border border-gray-100 overflow-hidden transition-all">
+              <summary className="flex justify-between items-center cursor-pointer p-8 hover:bg-gray-50 transition-colors">
+                <h3 className="text-xl font-semibold text-polaris-navy pr-4">
                   Why tiered pricing instead of one flat fee?
                 </h3>
-                <svg className="w-6 h-6 text-polaris-blue transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-7 h-7 text-polaris-blue transform group-open:rotate-180 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </summary>
-              <div className="px-6 pb-6">
-                <p className="text-gray-600 leading-relaxed">
+              <div className="px-8 pb-8">
+                <p className="text-base text-gray-700 leading-relaxed">
                   Different sellers have different needs. Some want full white-glove service, others prefer DIY with platform access. Our tiered approach lets you choose exactly the service level you need while still saving 60-85% vs. traditional compensation. Every tier ensures buyer agents are properly compensated so your property gets shown.
                 </p>
               </div>
             </details>
 
-            <details className="group bg-white rounded-lg shadow-md overflow-hidden">
-              <summary className="flex justify-between items-center cursor-pointer p-6 hover:bg-gray-50">
-                <h3 className="text-lg font-semibold text-polaris-navy">
+            <details className="group bg-white rounded-2xl shadow-luxury border border-gray-100 overflow-hidden transition-all">
+              <summary className="flex justify-between items-center cursor-pointer p-8 hover:bg-gray-50 transition-colors">
+                <h3 className="text-xl font-semibold text-polaris-navy pr-4">
                   What's the difference between Polaris and low-cost competitors?
                 </h3>
-                <svg className="w-6 h-6 text-polaris-blue transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-7 h-7 text-polaris-blue transform group-open:rotate-180 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </summary>
-              <div className="px-6 pb-6">
-                <p className="text-gray-600 leading-relaxed">
+              <div className="px-8 pb-8">
+                <p className="text-base text-gray-700 leading-relaxed">
                   Low-cost competitors offer minimal fees ($50K total) but their properties often don't sell because buyer's agents refuse to show them—why would an agent show a property where they earn $50K when they can show a traditional listing and earn $1.2M? Polaris offers smart pricing (not the absolute lowest) while ensuring competitive buyer agent compensation. Result: your property actually sells, and you still save $1.45M.
                 </p>
               </div>
@@ -444,22 +444,23 @@ export default function Pricing() {
       </Section>
 
       {/* Final CTA */}
-      <Section background="navy" padding="lg">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-playfair font-bold mb-4">
+      <Section background="navy" padding="xl">
+        <div className="text-center max-w-4xl mx-auto">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold mb-8">
             Schedule Your Private Consultation
           </h2>
-          <p className="text-xl text-gray-300 mb-8">
+          <p className="text-xl md:text-2xl text-gray-300 mb-10 leading-relaxed">
             Polaris serves a select number of ultra-high-net-worth clients with $10M+ properties in Miami, Palm Beach, and Naples. Schedule a confidential consultation to discuss your real estate goals and learn how Polaris can save you $1M+ on your next transaction.
           </p>
           <Button
             href="https://calendly.com/hello-exotiq/30min?back=1&month=2025-10"
             variant="outline"
             size="lg"
+            className="mb-8"
           >
             Schedule Consultation
           </Button>
-          <p className="text-sm text-gray-400 mt-6">
+          <p className="text-base text-gray-400 leading-relaxed">
             No obligation. Just intelligent conversation about your real estate goals.
           </p>
         </div>

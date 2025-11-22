@@ -58,10 +58,10 @@ export default function Contact() {
       {/* Hero */}
       <Section background="navy" padding="xl">
         <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold mb-6">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-playfair font-bold mb-8">
             Let's Navigate Your Journey Together
           </h1>
-          <p className="text-xl text-gray-300">
+          <p className="text-xl md:text-2xl text-gray-300 leading-relaxed">
             Whether buying, selling, or investing—we're here to guide you
           </p>
         </div>
@@ -71,11 +71,11 @@ export default function Contact() {
       <Section background="white" padding="lg">
         <div className="max-w-3xl mx-auto">
           {/* Tab Navigation */}
-          <div className="flex mb-8 border-b border-gray-200">
+          <div className="flex mb-10 border-b border-gray-200">
             <button
               onClick={() => setActiveTab('buyer')}
               className={`
-                flex-1 px-6 py-4 text-lg font-semibold transition-colors
+                flex-1 px-8 py-5 text-xl font-semibold transition-colors
                 ${activeTab === 'buyer'
                   ? 'text-polaris-blue border-b-2 border-polaris-blue'
                   : 'text-gray-500 hover:text-gray-700'
