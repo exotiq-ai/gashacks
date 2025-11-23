@@ -118,16 +118,21 @@ export default function Pricing() {
       <Header />
 
       {/* Hero */}
-      <Section background="navy" padding="xl">
-        <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-playfair font-bold mb-8">
-            Smart Pricing for Luxury Real Estate
-          </h1>
-          <p className="text-xl md:text-2xl text-gray-300 leading-relaxed">
-            Save $1.45M-$1.75M compared to traditional 6% compensation while ensuring your property receives full market exposure.
-          </p>
+      <section className="bg-polaris-navy py-16 md:py-20 lg:py-24">
+        <div className="container-polaris">
+          <div className="text-center max-w-4xl mx-auto">
+            <div className="mb-6">
+              <span className="text-polaris-gold text-sm uppercase tracking-widest font-semibold">Transparent Pricing</span>
+            </div>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-playfair font-bold mb-6 md:mb-8 text-white">
+              Smart Pricing for Luxury Real Estate
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-300 leading-relaxed">
+              Save $1.45M-$1.75M compared to traditional 6% compensation while ensuring your property receives full market exposure.
+            </p>
+          </div>
         </div>
-      </Section>
+      </section>
 
       {/* Transaction Pricing */}
       <Section background="white" padding="lg">

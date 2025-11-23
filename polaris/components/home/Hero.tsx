@@ -6,7 +6,7 @@ import Button from '../ui/Button';
 
 const Hero: React.FC = () => {
   return (
-    <section className="relative h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[600px] md:min-h-[700px] lg:min-h-[750px] flex items-start pt-24 md:pt-32 pb-16 md:pb-24 overflow-hidden">
       {/* Background Image with Gradient Overlay */}
       <div className="absolute inset-0 z-0">
         <div
@@ -20,33 +20,33 @@ const Hero: React.FC = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container-polaris text-center">
+      <div className="relative z-10 container-polaris text-center w-full">
         {/* Logo */}
-        <div className="flex justify-center mb-8">
+        <div className="flex justify-center mb-6 md:mb-8">
           <Logo variant="light" size="xl" />
         </div>
 
         {/* Main Headline */}
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-playfair font-bold text-white mb-6 leading-tight tracking-tight">
+        <h1 className="text-5xl md:text-6xl lg:text-7xl font-playfair font-bold text-white mb-4 md:mb-6 leading-tight tracking-tight">
           Save $1.45M on Your Next
           <br />
           Luxury Home Sale
         </h1>
 
         {/* Subtitle */}
-        <p className="text-xl md:text-2xl text-white/90 mb-4 max-w-3xl mx-auto">
+        <p className="text-lg md:text-xl lg:text-2xl text-white/90 mb-4 md:mb-5 max-w-3xl mx-auto leading-relaxed">
           Human expertise amplified by AI. Licensed Florida brokerage serving ultra-high-net-worth clients with $10M+ properties.
         </p>
 
         {/* Trust Badge */}
-        <div className="flex justify-center mb-6">
-          <span className="px-4 py-2 bg-white/10 backdrop-blur-md rounded-full text-sm text-white/90 border border-white/20">
+        <div className="flex justify-center mb-4 md:mb-6">
+          <span className="px-4 md:px-5 py-2 md:py-2.5 bg-white/10 backdrop-blur-md rounded-full text-sm text-white/90 border border-white/20">
             Licensed Florida Real Estate Brokerage
           </span>
         </div>
 
         {/* Value Proposition */}
-        <p className="text-lg md:text-xl text-polaris-gold font-medium mb-10">
+        <p className="text-lg md:text-xl text-polaris-gold font-semibold mb-8 md:mb-10">
           60-85% savings compared to traditional compensation
         </p>
 
@@ -68,10 +68,10 @@ const Hero: React.FC = () => {
           </Button>
         </div>
 
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        {/* Scroll Indicator - positioned relative to content */}
+        <div className="mt-12 md:mt-16 animate-bounce">
           <svg
-            className="w-6 h-6 text-white/70"
+            className="w-6 h-6 text-white/70 mx-auto"
             fill="none"
             strokeLinecap="round"
             strokeLinejoin="round"

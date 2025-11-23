@@ -38,16 +38,35 @@ export default function About() {
       <Header />
 
       {/* Hero */}
-      <Section background="navy" padding="xl">
-        <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-playfair font-bold mb-8">
-            Guiding UHNW Real Estate with Intelligence and Integrity
-          </h1>
-          <p className="text-2xl text-polaris-gold leading-relaxed">
-            We're building the North Star of luxury real estate
-          </p>
+      <section className="bg-polaris-navy py-16 md:py-20 lg:py-24">
+        <div className="container-polaris">
+          <div className="text-center max-w-4xl mx-auto">
+            <div className="mb-6">
+              <span className="text-polaris-gold text-sm uppercase tracking-widest font-semibold">About Polaris</span>
+            </div>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-playfair font-bold mb-6 md:mb-8 text-white">
+              Guiding UHNW Real Estate with Intelligence and Integrity
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-300 leading-relaxed mb-8">
+              We're building the North Star of luxury real estate—combining human expertise with AI-powered efficiency to save ultra-high-net-worth clients $1M+ per transaction.
+            </p>
+            <div className="flex flex-wrap justify-center gap-8 md:gap-12">
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-polaris-gold mb-2">$10M+</div>
+                <div className="text-sm text-gray-400 uppercase tracking-wide">Property Focus</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-polaris-gold mb-2">15+</div>
+                <div className="text-sm text-gray-400 uppercase tracking-wide">Luxury Markets</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-polaris-gold mb-2">$2M</div>
+                <div className="text-sm text-gray-400 uppercase tracking-wide">E&O Insurance</div>
+              </div>
+            </div>
+          </div>
         </div>
-      </Section>
+      </section>
 
       {/* Mission */}
       <Section background="white" padding="lg">

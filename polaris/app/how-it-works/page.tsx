@@ -110,16 +110,35 @@ export default function HowItWorks() {
       <Header />
 
       {/* Hero */}
-      <Section background="navy" padding="xl">
-        <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold mb-6">
-            Luxury Real Estate. Reimagined.
-          </h1>
-          <p className="text-xl text-gray-300">
-            A seamless experience from discovery to closing
-          </p>
+      <section className="bg-polaris-navy py-16 md:py-20 lg:py-24">
+        <div className="container-polaris">
+          <div className="text-center max-w-4xl mx-auto">
+            <div className="mb-6">
+              <span className="text-polaris-gold text-sm uppercase tracking-widest font-semibold">The Polaris Process</span>
+            </div>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-playfair font-bold mb-6 md:mb-8 text-white">
+              Luxury Real Estate. Reimagined.
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-300 leading-relaxed mb-8">
+              Save $1.45M-$1.75M compared to traditional 6% compensation while ensuring your property receives full market exposure.
+            </p>
+            <div className="flex flex-wrap justify-center gap-6 md:gap-12">
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-polaris-gold mb-2">5</div>
+                <div className="text-sm text-gray-400 uppercase tracking-wide">Simple Steps</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-polaris-gold mb-2">8-12</div>
+                <div className="text-sm text-gray-400 uppercase tracking-wide">Week Timeline</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-polaris-gold mb-2">60-85%</div>
+                <div className="text-sm text-gray-400 uppercase tracking-wide">Cost Savings</div>
+              </div>
+            </div>
+          </div>
         </div>
-      </Section>
+      </section>
 
       {/* Process Timeline */}
       <Section background="white" padding="lg">
