@@ -72,7 +72,7 @@ export default function Markets() {
       uhnw: '5,100',
       avgValue: '$16M',
       status: 'Launching Q2 2030',
-      image: 'https://images.unsplash.com/photo-1555084189-e8e4c9d0ec35?q=80&w=2070',
+      image: 'https://images.unsplash.com/photo-1506482081722-dd9c69a59f88?q=80&w=2070',
     },
     {
       name: 'Park City, UT',
@@ -107,7 +107,7 @@ export default function Markets() {
       uhnw: '1,600',
       avgValue: '$11M',
       status: 'Launching Q1 2032',
-      image: 'https://images.unsplash.com/photo-1608127030589-e787281fb0ec?q=80&w=2070',
+      image: 'https://images.unsplash.com/photo-1614958377403-8d6c6468d96e?q=80&w=2070',
     },
     {
       name: 'Lake Tahoe, CA/NV',
@@ -131,16 +131,35 @@ export default function Markets() {
       <Header />
 
       {/* Hero */}
-      <Section background="navy" padding="xl">
-        <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold mb-6">
-            Luxury Markets. National Reach.
-          </h1>
-          <p className="text-xl text-gray-300">
-            From Miami to Aspen to the Hamptons—we're where you are
-          </p>
+      <section className="bg-polaris-navy py-16 md:py-20 lg:py-24">
+        <div className="container-polaris">
+          <div className="text-center max-w-4xl mx-auto">
+            <div className="mb-6">
+              <span className="text-polaris-gold text-sm uppercase tracking-widest font-semibold">Our Markets</span>
+            </div>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-playfair font-bold mb-6 md:mb-8 text-white">
+              Luxury Markets. National Reach.
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-300 leading-relaxed mb-8">
+              From Miami to Aspen to the Hamptons—we're where you are. Polaris serves 15 premier luxury real estate markets across the United States.
+            </p>
+            <div className="flex flex-wrap justify-center gap-8 md:gap-12">
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-polaris-gold mb-2">15</div>
+                <div className="text-sm text-gray-400 uppercase tracking-wide">Luxury Markets</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-polaris-gold mb-2">$18M</div>
+                <div className="text-sm text-gray-400 uppercase tracking-wide">Avg Property Value</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-polaris-gold mb-2">89K</div>
+                <div className="text-sm text-gray-400 uppercase tracking-wide">UHNW Residents</div>
+              </div>
+            </div>
+          </div>
         </div>
-      </Section>
+      </section>
 
       {/* Markets Grid */}
       <Section background="white" padding="lg">
