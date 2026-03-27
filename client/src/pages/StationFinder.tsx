@@ -2,9 +2,9 @@ import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { ArrowLeft, MapPin, Navigation, Phone, Clock, Fuel, LocateFixed, AlertCircle, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
 import { useTheme } from "@/contexts/ThemeContext";
+import { PremiumGate } from "@/components/PremiumGate";
 import { Moon, Sun } from "lucide-react";
 
 interface Coords {
@@ -223,6 +223,7 @@ export default function StationFinder() {
       </header>
 
       <main className="container py-6 max-w-2xl mx-auto px-4">
+        <PremiumGate featureName="E85 Station Finder">
         {/* Controls */}
         <div className="flex items-center gap-3 mb-6">
           <Button
@@ -344,6 +345,7 @@ export default function StationFinder() {
             Station data provided by NREL Alternative Fuels Station Locator
           </p>
         )}
+        </PremiumGate>
       </main>
     </div>
   );
