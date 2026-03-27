@@ -23,7 +23,7 @@ import SafetyDisclaimer from "@/components/SafetyDisclaimer";
 import { trpc } from "@/lib/trpc";
 import { getLoginUrl } from "@/const";
 import { toast } from "sonner";
-import { History, Save, Settings as SettingsIcon } from "lucide-react";
+import { History, Save, Settings as SettingsIcon, Fuel } from "lucide-react";
 import {
   calculateBlend,
   calculateEthanolOnlyBlend,
@@ -179,6 +179,26 @@ export default function Calculator() {
             </div>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* E85 Station Finder */}
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setLocation("/stations")}
+              className="gap-1.5 min-h-[44px] touch-manipulation hidden sm:flex border-orange-500/30 text-orange-500 hover:bg-orange-500/10"
+            >
+              <Fuel className="h-4 w-4" />
+              <span className="hidden md:inline">Find E85</span>
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => setLocation("/stations")}
+              title="Find E85"
+              className="min-h-[44px] min-w-[44px] touch-manipulation sm:hidden border-orange-500/30 text-orange-500 hover:bg-orange-500/10"
+            >
+              <Fuel className="h-5 w-5" />
+            </Button>
+
             {isAuthenticated && (
               <Button
                 variant="ghost"
