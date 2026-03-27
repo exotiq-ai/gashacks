@@ -3,13 +3,17 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import DeleteAccountDialog from "@/components/DeleteAccountDialog";
-import { ArrowLeft, User, Trash2 } from "lucide-react";
+import { PaywallModal } from "@/components/PaywallModal";
+import { ArrowLeft, User, Trash2, Zap, Crown, Settings2 } from "lucide-react";
 import { useLocation } from "wouter";
+import { usePurchases } from "@/contexts/PurchasesContext";
 
 export default function Settings() {
   const { user, isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [showPaywall, setShowPaywall] = useState(false);
+  const { isPremium, showCustomerCenter } = usePurchases();
 
   if (!isAuthenticated) {
     return (
@@ -65,6 +69,46 @@ export default function Settings() {
               <p className="text-sm text-muted-foreground">{user?.email}</p>
             </div>
           </div>
+        </Card>
+
+        {/* Subscription */}
+        <Card className="p-6 glass-card animate-entrance mb-6">
+          <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+            <Crown className="h-5 w-5 text-orange-500" />
+            Subscription
+          </h3>
+          {isPremium ? (
+            <div className="space-y-4">
+              <div className="flex items-center gap-3 p-4 bg-orange-500/10 border border-orange-500/20 rounded-lg">
+                <Zap className="h-5 w-5 text-orange-500 flex-shrink-0" />
+                <div>
+                  <p className="font-semibold text-foreground">Gas Hacks Pro — Active</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">All features unlocked</p>
+                </div>
+              </div>
+              <Button
+                variant="outline"
+                onClick={showCustomerCenter}
+                className="w-full min-h-[44px] gap-2 touch-manipulation"
+              >
+                <Settings2 className="h-4 w-4" />
+                Manage Subscription
+              </Button>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <p className="text-sm text-muted-foreground">
+                Upgrade to Gas Hacks Pro for E85 station finder, vehicle database, cost calculator, and unlimited history.
+              </p>
+              <Button
+                onClick={() => setShowPaywall(true)}
+                className="w-full min-h-[44px] gap-2 touch-manipulation bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700"
+              >
+                <Zap className="h-4 w-4" />
+                Upgrade to Pro · $2.99/mo
+              </Button>
+            </div>
+          )}
         </Card>
 
         {/* Account Management */}
@@ -129,10 +173,14 @@ export default function Settings() {
         </Card>
       </main>
 
-      {/* Delete Account Dialog */}
       <DeleteAccountDialog
         open={showDeleteDialog}
         onOpenChange={setShowDeleteDialog}
+      />
+
+      <PaywallModal
+        open={showPaywall}
+        onClose={() => setShowPaywall(false)}
       />
     </div>
   );

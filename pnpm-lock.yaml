@@ -106,6 +106,9 @@ importers:
       '@revenuecat/purchases-capacitor':
         specifier: ^12.3.0
         version: 12.3.0(@capacitor/core@8.3.0)
+      '@revenuecat/purchases-capacitor-ui':
+        specifier: ^12.3.0
+        version: 12.3.0(@capacitor/core@8.3.0)
       '@tanstack/react-query':
         specifier: ^5.90.2
         version: 5.90.5(react@19.2.0)
@@ -1634,10 +1637,23 @@ packages:
   '@radix-ui/rect@1.1.1':
     resolution: {integrity: sha512-HPwpGIzkl28mWyZqG52jiqDJ12waP11Pa1lGoiyUkIEuMLBP0oeK/C89esbXrxsky5we7dfd8U58nm0SgAWpVw==}
 
+  '@revenuecat/purchases-capacitor-ui@12.3.0':
+    resolution: {integrity: sha512-71frOBEhtopY0LYXnWRFJ9FY5EvpB4wV2qqIszDyf3yVz5ixbikdR+I0cUDBWayMlnEU5O/zzvGmdK2jXP8XHQ==}
+    peerDependencies:
+      '@capacitor/core': '>=8.0.0'
+
+  '@revenuecat/purchases-capacitor@10.4.0':
+    resolution: {integrity: sha512-205im5Bs1BY8wLt+qaS0O2GTWtSHUMFc3Z8U2QaVx4EN0hHOk9gqx2bNaUEH+cOWTUPlNz9yikdiMUSTjJzwyA==}
+    peerDependencies:
+      '@capacitor/core': '>=7.0.0'
+
   '@revenuecat/purchases-capacitor@12.3.0':
     resolution: {integrity: sha512-TvtEYPMiE+9s2tT1KUl5QqgUd0H96YCrRhpXv3ZWR30ve63Apl53xHYU3mf4vOInXc3wm1oEDJKz+1thuiTTBA==}
     peerDependencies:
       '@capacitor/core': '>=8.0.0'
+
+  '@revenuecat/purchases-typescript-internal-esm@14.3.0':
+    resolution: {integrity: sha512-7mkuBupATfPvBw+skTE/chY6UEux9ZidTbKBOcZ/MgALKJdcww7LgSbChdyoGdQlSJXBFf1zRPzHH+RB7y+LQA==}
 
   '@revenuecat/purchases-typescript-internal-esm@17.52.0':
     resolution: {integrity: sha512-xB75VkbgJVotnbnK/OoYLyyCqLgi3Qm/7T8NUBG6e3OvxUOVkF2XQLMbNz1e/1MJjcQxVWXY4RxnA4MHl0TxcA==}
@@ -5055,10 +5071,23 @@ snapshots:
 
   '@radix-ui/rect@1.1.1': {}
 
+  '@revenuecat/purchases-capacitor-ui@12.3.0(@capacitor/core@8.3.0)':
+    dependencies:
+      '@capacitor/core': 8.3.0
+      '@revenuecat/purchases-capacitor': 10.4.0(@capacitor/core@8.3.0)
+      '@revenuecat/purchases-typescript-internal-esm': 17.52.0
+
+  '@revenuecat/purchases-capacitor@10.4.0(@capacitor/core@8.3.0)':
+    dependencies:
+      '@capacitor/core': 8.3.0
+      '@revenuecat/purchases-typescript-internal-esm': 14.3.0
+
   '@revenuecat/purchases-capacitor@12.3.0(@capacitor/core@8.3.0)':
     dependencies:
       '@capacitor/core': 8.3.0
       '@revenuecat/purchases-typescript-internal-esm': 17.52.0
+
+  '@revenuecat/purchases-typescript-internal-esm@14.3.0': {}
 
   '@revenuecat/purchases-typescript-internal-esm@17.52.0': {}
 

@@ -1,17 +1,17 @@
 /**
- * PremiumGate — wraps any content that requires a premium subscription.
- * Shows an overlay with upgrade prompt for free users.
+ * PremiumGate — wraps content that requires Gas Hacks Pro.
+ * blur=true: shows blurred preview with lock overlay
+ * blur=false (default): replaces content with upgrade card
  */
 
 import { useState, ReactNode } from "react";
 import { Lock, Zap } from "lucide-react";
 import { PaywallModal } from "./PaywallModal";
-import { usePurchases } from "@/hooks/usePurchases";
+import { usePurchases } from "@/contexts/PurchasesContext";
 
 interface PremiumGateProps {
   children: ReactNode;
   featureName?: string;
-  /** If true, shows the children blurred with a lock overlay instead of hiding them */
   blur?: boolean;
 }
 
@@ -19,22 +19,33 @@ export function PremiumGate({ children, featureName, blur = false }: PremiumGate
   const { isPremium, isLoading } = usePurchases();
   const [showPaywall, setShowPaywall] = useState(false);
 
-  // While loading, render nothing (avoid flash)
   if (isLoading) return null;
-
-  // Already premium — render as normal
   if (isPremium) return <>{children}</>;
+
+  const trigger = (
+    <>
+      <button
+        className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 text-white text-sm font-semibold shadow-md touch-manipulation active:scale-95 transition-transform"
+        onClick={() => setShowPaywall(true)}
+      >
+        <Zap className="h-4 w-4" />
+        Upgrade · $2.99/mo
+      </button>
+      <PaywallModal
+        open={showPaywall}
+        onClose={() => setShowPaywall(false)}
+        featureName={featureName}
+      />
+    </>
+  );
 
   if (blur) {
     return (
       <>
         <div className="relative">
-          {/* Blurred content */}
-          <div className="pointer-events-none select-none" style={{ filter: "blur(4px)", opacity: 0.5 }}>
+          <div className="pointer-events-none select-none" style={{ filter: "blur(4px)", opacity: 0.45 }}>
             {children}
           </div>
-
-          {/* Lock overlay */}
           <div
             className="absolute inset-0 flex flex-col items-center justify-center gap-3 cursor-pointer rounded-xl"
             onClick={() => setShowPaywall(true)}
@@ -44,27 +55,16 @@ export function PremiumGate({ children, featureName, blur = false }: PremiumGate
             </div>
             <div className="text-center">
               <p className="text-sm font-semibold text-foreground">Premium Feature</p>
-              {featureName && (
-                <p className="text-xs text-muted-foreground">{featureName}</p>
-              )}
+              {featureName && <p className="text-xs text-muted-foreground">{featureName}</p>}
             </div>
-            <button className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 text-white text-xs font-semibold shadow-md touch-manipulation">
-              <Zap className="h-3.5 w-3.5" />
-              Unlock Premium
-            </button>
+            {trigger}
           </div>
         </div>
-
-        <PaywallModal
-          open={showPaywall}
-          onClose={() => setShowPaywall(false)}
-          featureName={featureName}
-        />
+        <PaywallModal open={showPaywall} onClose={() => setShowPaywall(false)} featureName={featureName} />
       </>
     );
   }
 
-  // Hard gate — show upgrade card instead of content
   return (
     <>
       <div
@@ -75,24 +75,11 @@ export function PremiumGate({ children, featureName, blur = false }: PremiumGate
           <Lock className="h-6 w-6 text-white" />
         </div>
         <div className="text-center">
-          <p className="font-semibold text-foreground">
-            {featureName ?? "Premium Feature"}
-          </p>
-          <p className="text-sm text-muted-foreground mt-1">
-            Upgrade to Gas Hacks Premium to unlock this feature
-          </p>
+          <p className="font-semibold text-foreground">{featureName ?? "Premium Feature"}</p>
+          <p className="text-sm text-muted-foreground mt-1">Upgrade to Gas Hacks Pro to unlock this</p>
         </div>
-        <button className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 text-white text-sm font-semibold shadow-md touch-manipulation active:scale-95 transition-transform">
-          <Zap className="h-4 w-4" />
-          Upgrade · $2.99/mo
-        </button>
+        {trigger}
       </div>
-
-      <PaywallModal
-        open={showPaywall}
-        onClose={() => setShowPaywall(false)}
-        featureName={featureName}
-      />
     </>
   );
 }

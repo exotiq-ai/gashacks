@@ -4,6 +4,7 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { PurchasesProvider } from "./contexts/PurchasesContext";
 import Calculator from "./pages/Calculator";
 import Settings from "./pages/Settings";
 import StationFinder from "./pages/StationFinder";
@@ -30,14 +31,13 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="dark"
-        switchable
-      >
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
+      <ThemeProvider defaultTheme="dark" switchable>
+        <PurchasesProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Router />
+          </TooltipProvider>
+        </PurchasesProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
