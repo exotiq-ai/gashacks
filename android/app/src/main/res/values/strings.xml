@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Gas Hacks</string>
+    <string name="title_activity_main">Gas Hacks</string>
+    <string name="package_name">com.exotiq.gashacks</string>
+    <string name="custom_url_scheme">com.exotiq.gashacks</string>
+</resources>

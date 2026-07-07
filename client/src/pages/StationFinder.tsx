@@ -333,7 +333,7 @@ export default function StationFinder() {
               </div>
             )}
 
-            {stations.map((station, i) => (
+            {(stations as Station[]).map((station: Station, i: number) => (
               <StationCard key={station.id} station={station} index={i} />
             ))}
           </div>

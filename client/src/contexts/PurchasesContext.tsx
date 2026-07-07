@@ -10,9 +10,10 @@ import {
   useEffect,
   useState,
   useCallback,
-  ReactNode,
+  type ReactNode,
 } from "react";
-import { RC_API_KEY, ENTITLEMENT_ID, isNative } from "@/lib/purchases";
+import { getRevenueCatApiKey, ENTITLEMENT_ID, isNative } from "@/lib/purchases";
+import type { CustomerInfo as RevenueCatCustomerInfo, PurchasesPackage } from "@revenuecat/purchases-capacitor";
 
 interface CustomerInfo {
   activeSubscriptions: string[];
@@ -41,12 +42,12 @@ export function usePurchases(): PurchasesContextValue {
   return ctx;
 }
 
-function parseCustomerInfo(raw: any): CustomerInfo {
+function parseCustomerInfo(raw: RevenueCatCustomerInfo): CustomerInfo {
   return {
     originalAppUserId: raw.originalAppUserId ?? "",
     activeSubscriptions: raw.activeSubscriptions ?? [],
     entitlements: Object.fromEntries(
-      Object.entries(raw.entitlements?.active ?? {}).map(([k, v]: [string, any]) => [
+      Object.entries(raw.entitlements?.active ?? {}).map(([k, v]) => [
         k,
         { isActive: true, expirationDate: v.expirationDate ?? null },
       ])
@@ -61,7 +62,7 @@ export function PurchasesProvider({ children }: { children: ReactNode }) {
   const [customerInfo, setCustomerInfo] = useState<CustomerInfo | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const applyCustomerInfo = useCallback((raw: any) => {
+  const applyCustomerInfo = useCallback((raw: RevenueCatCustomerInfo) => {
     const info = parseCustomerInfo(raw);
     setCustomerInfo(info);
     setIsPremium(ENTITLEMENT_ID in (raw.entitlements?.active ?? {}));
@@ -84,14 +85,19 @@ export function PurchasesProvider({ children }: { children: ReactNode }) {
           await Purchases.setLogLevel({ level: LOG_LEVEL.DEBUG });
         }
 
-        await Purchases.configure({ apiKey: RC_API_KEY });
+        const apiKey = getRevenueCatApiKey();
+        if (!apiKey) {
+          throw new Error("RevenueCat API key is not configured for this platform");
+        }
+
+        await Purchases.configure({ apiKey });
 
         // Fetch initial customer info
         const { customerInfo: raw } = await Purchases.getCustomerInfo();
         applyCustomerInfo(raw);
 
         // Listen for updates (e.g. billing retry, subscription renewal)
-        Purchases.addCustomerInfoUpdateListener(({ customerInfo: updated }) => {
+        Purchases.addCustomerInfoUpdateListener((updated) => {
           applyCustomerInfo(updated);
         });
 
@@ -129,12 +135,12 @@ export function PurchasesProvider({ children }: { children: ReactNode }) {
 
     try {
       const { Purchases } = await import("@revenuecat/purchases-capacitor");
-      const { offerings } = await Purchases.getOfferings();
+      const offerings = await Purchases.getOfferings();
       const current = offerings.current;
       if (!current) throw new Error("No offerings available. Check RevenueCat dashboard.");
 
       const pkg = packageIdentifier
-        ? current.availablePackages.find(p => p.identifier === packageIdentifier)
+        ? current.availablePackages.find((p: PurchasesPackage) => p.identifier === packageIdentifier)
         : current.availablePackages[0];
 
       if (!pkg) throw new Error(`Package "${packageIdentifier}" not found`);

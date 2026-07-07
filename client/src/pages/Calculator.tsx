@@ -83,7 +83,12 @@ export default function Calculator() {
   const handleSaveTank = () => {
     if (!isAuthenticated) {
       toast.error("Please login to save history");
-      window.location.href = getLoginUrl();
+      const loginUrl = getLoginUrl();
+      if (loginUrl) {
+        window.location.href = loginUrl;
+      } else {
+        toast.error("Login is not configured in this build");
+      }
       return;
     }
 
@@ -532,4 +537,3 @@ export default function Calculator() {
     </div>
   );
 }
-

@@ -1,6 +1,6 @@
 import type { TuneStage } from "@/lib/types";
-import ieTuneDataRaw from "../../public/ie_tune_data.json";
-import ds1TuneDataRaw from "../../public/ds1_tune_data.json";
+import ieTuneDataRaw from "@/data/ie_tune_data.json";
+import ds1TuneDataRaw from "@/data/ds1_tune_data.json";
 
 export interface TuneSpec {
   stage: string;
@@ -236,4 +236,3 @@ export function compareFuelTypes(
     },
   };
 }
-
